@@ -1,122 +1,146 @@
 {
-  "kind": "placeholder",
+  "kind": "recorded",
   "date": "2026-11-30",
   "model": "claude-sonnet-5-5",
-  "note": "Placeholder, not measured. No API key was available when this app was built, so these rows are modeled: input sizes from a local estimate of the real prompts (about 4 characters per token), cache behavior from the documented rules, one API call per turn and a nominal 250 output tokens per reply. The miss explanations come from a real local diff of the prompts each side would send. Run live, or record a fixture with `bun run record`, for real numbers.",
+  "note": "Recorded from a real live run; numbers are the API's usage fields.",
   "leaky": [
     {
       "turn": 0,
       "side": "leaky",
       "user": "Hi, my order NW-48213 was supposed to arrive last week and it still isn't here. Where is it?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Hi Dana, I'm sorry about this. Your order NW-48213 (the Northwind Ridgeline 2-person tent) is lost. The carrier closed its trace on November 27 and declared the package lost in transit at the Denver hub. It was promised by November 24, so it's late, and it won't be arriving.\n\nYou have two options:\n\n1. **Free replacement.** We'd ship a new tent by expedited shipping at no charge, subject to stock.\n2. **Full refund of $203.95.** That's the $189.00 tent plus the $14.95 expedited shipping fee. It would go back to your original payment method. Card refunds usually take 3 to 10 business days to appear after they're issued.\n\nBecause the order was expedited and arrived late, you may also qualify for a $10 store credit. Store credit is separate from a refund and never expires.\n\nI haven't issued anything yet. Refunds on our side need a supervisor review before they're issued. If you choose the refund, I'll send it for that review and the claims team will email you within one business day.\n\nWhich option would you like?\n\n**Actions taken:**\n1. Looked up order NW-48213.\n2. Searched the knowledge base for the late and delayed orders policy, the late shipping credit and refund authority, and shipping methods and promise dates.\n3. No refund, replacement or escalation has been made yet. I'm waiting for your choice.",
       "meters": {
         "cacheRead": 0,
         "cacheWrite5m": 0,
         "cacheWrite1h": 0,
-        "uncachedInput": 3318,
-        "output": 250
+        "uncachedInput": 12780,
+        "output": 1286
       },
-      "costUsd": 0.009136,
-      "latencyMs": 0,
-      "apiCalls": 1,
-      "toolCalls": [],
+      "costUsd": 0.03842,
+      "latencyMs": 9421,
+      "apiCalls": 2,
+      "toolCalls": [
+        "lookup_order",
+        "search_kb",
+        "search_kb",
+        "search_kb"
+      ],
       "effort": "high",
       "diagnosis": {
-        "source": "local",
+        "source": "api",
         "kind": "first",
-        "text": "First request: nothing to compare yet. (Local prefix diff.)"
+        "text": "First request: diagnostics opted in, nothing to compare yet."
       }
     },
     {
       "turn": 1,
       "side": "leaky",
       "user": "That's really frustrating, I needed that tent for a trip this weekend. What are my options?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "(Reply hit the output cap.)",
       "meters": {
         "cacheRead": 0,
         "cacheWrite5m": 0,
         "cacheWrite1h": 0,
-        "uncachedInput": 3591,
-        "output": 250
+        "uncachedInput": 8561,
+        "output": 16000
       },
-      "costUsd": 0.009682,
-      "latencyMs": 0,
+      "costUsd": 0.177122,
+      "latencyMs": 113913,
       "apiCalls": 1,
       "toolCalls": [],
       "effort": "max",
       "diagnosis": {
         "source": "local",
         "kind": "miss",
-        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (high to max). (Local prefix diff.)"
+        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (high to max). (Local prefix diff: the API reported no divergence, but this request read 0 cached tokens.)"
       }
     },
     {
       "turn": 2,
       "side": "leaky",
       "user": "I'd rather just get my money back at this point. Can you refund the tent and the shipping I paid?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Dana, your refund is done. I'm sorry the tent didn't make it in time for your trip.\n\n- **Refund:** $203.95 (the $189.00 tent plus the $14.95 expedited shipping). It's going back to your original payment method. Card refunds usually show up within 3 to 10 business days, depending on your bank.\n- **Confirmation number:** RF-4BFZ0V\n- **$10 store credit:** I can't issue this myself. Our expedited guarantee should cover it, so I've asked the claims team to review it. They'll email you within one business day (ticket CL-MPZY9M). Store credit never expires.\n\n**Actions taken:**\n1. Looked up order NW-48213 again and confirmed it's lost, with $0 refunded so far.\n2. Searched the knowledge base for lost package refunds and for escalation steps.\n3. Escalated to the claims team (ticket CL-MPZY9M) before the refund, as our procedure requires.\n4. Issued a refund of $203.95 on NW-48213 for lost_package (confirmation RF-4BFZ0V).",
       "meters": {
         "cacheRead": 0,
         "cacheWrite5m": 0,
         "cacheWrite1h": 0,
-        "uncachedInput": 3866,
-        "output": 250
+        "uncachedInput": 41916,
+        "output": 1753
       },
-      "costUsd": 0.010232,
-      "latencyMs": 0,
-      "apiCalls": 1,
-      "toolCalls": [],
+      "costUsd": 0.101362,
+      "latencyMs": 13564,
+      "apiCalls": 4,
+      "toolCalls": [
+        "lookup_order",
+        "search_kb",
+        "search_kb",
+        "escalate",
+        "issue_refund"
+      ],
       "effort": "medium",
       "diagnosis": {
         "source": "local",
         "kind": "miss",
-        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (max to medium). (Local prefix diff.)"
+        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (max to medium). (Local prefix diff: the API reported no divergence, but this request read 0 cached tokens.)"
       }
     },
     {
       "turn": 3,
       "side": "leaky",
       "user": "Thanks. One more thing: the headlamp from my earlier order NW-47790 stopped turning on after two weeks. Can I get a refund for that too?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Yes. I've refunded the headlamp.\n\n- **Refund:** $39.00 for the Summit 400 rechargeable headlamp, going back to your original payment method. Card refunds usually show up within 3 to 10 business days, depending on your bank.\n- **Confirmation number:** RF-1YMTN0\n- **Not included:** The $6.95 standard shipping fee isn't part of this refund. That order arrived before its promised date, so the shipping charge isn't covered. The headlamp was within our 30-day window for electronics, and a headlamp that stops working after two weeks counts as defective.\n- **The headlamp:** If you'd like to send it back, return shipping is free because the problem is on the product's side. I can't generate a return label from here. I've noted this on your ticket (CL-ZWOW9Z), and the claims team will email you within one business day. They'll tell you whether they need it returned and how to send it.\n\nI'm sorry about the headlamp, and about the tent too. I hope you can still get what you need for your trip this weekend.\n\n**Actions taken:**\n1. Looked up order NW-47790 (headlamp, delivered 2026-11-12, $39.00, nothing refunded yet) and re-checked NW-48213.\n2. Searched the knowledge base for defective item refund authority, the electronics return window, warranty rules, and escalation rules.\n3. Escalated to the claims team (ticket CL-ZWOW9Z) before the refund, as our procedure requires. I issued the refund right after filing it, and the claims team has not reviewed it yet.\n4. Issued a $39.00 refund on NW-47790 for defective (confirmation RF-1YMTN0).",
       "meters": {
         "cacheRead": 0,
         "cacheWrite5m": 0,
         "cacheWrite1h": 0,
-        "uncachedInput": 4150,
-        "output": 250
+        "uncachedInput": 60489,
+        "output": 3479
       },
-      "costUsd": 0.0108,
-      "latencyMs": 0,
-      "apiCalls": 1,
-      "toolCalls": [],
+      "costUsd": 0.155768,
+      "latencyMs": 26354,
+      "apiCalls": 4,
+      "toolCalls": [
+        "lookup_order",
+        "lookup_order",
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "search_kb",
+        "escalate",
+        "issue_refund"
+      ],
       "effort": "xhigh",
       "diagnosis": {
-        "source": "local",
+        "source": "api",
         "kind": "miss",
-        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (medium to xhigh). (Local prefix diff.)"
+        "text": "Miss: system prompt changed. Planted breakers found: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (medium to xhigh)."
       }
     },
     {
       "turn": 4,
       "side": "leaky",
       "user": "Great. When will I actually see the money, and can you give me a short summary of everything you did today?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Both refunds were issued today, Monday, November 30. Card refunds usually take 3 to 10 business days to appear, depending on your bank. That's roughly December 3 to December 14, but it's an estimate, not a date I can promise. If you paid with a gift card or store credit, that part comes back as store credit.\n\n- **NW-48213, tent and shipping:** $203.95, confirmation RF-4BFZ0V\n- **NW-47790, headlamp:** $39.00, confirmation RF-1YMTN0\n- **Total:** $242.95\n\n**Two things to know:**\n- Both order records still show $0 refunded. That may just be a delay in the system updating. If the money hasn't appeared after 10 business days, contact us with the confirmation numbers above.\n- Last message I said I'd noted the headlamp return on your ticket. The ticket only says return shipping is free for this defect, and I didn't ask for a return label. The claims team will tell you by email whether they need the headlamp back.\n\n**Summary of today:**\n1. Your tent order was declared lost by the carrier. At your choice, I refunded the tent and the expedited shipping.\n2. Your headlamp stopped working after two weeks, which is within our 30-day electronics window. I refunded the $39.00 item price. The $6.95 standard shipping isn't included, because that order arrived before its promised date.\n3. I opened two claims-team tickets, one for each order:\n   - CL-MPZY9M covers the tent order. It includes a request to review the $10 store credit under our expedited guarantee. I can't issue store credit myself, so it isn't issued yet.\n   - CL-ZWOW9Z covers the headlamp order.\n4. The claims team will email you about both tickets within one business day.\n\n**Actions taken:**\n1. Looked up orders NW-48213 and NW-47790 again.\n2. Searched the knowledge base for refund timing and policy.\n3. Earlier today, I escalated both cases (CL-MPZY9M and CL-ZWOW9Z) and issued the refunds RF-4BFZ0V ($203.95) and RF-1YMTN0 ($39.00).\n4. Nothing new was issued in this message.",
       "meters": {
         "cacheRead": 0,
         "cacheWrite5m": 0,
         "cacheWrite1h": 0,
-        "uncachedInput": 4427,
-        "output": 250
+        "uncachedInput": 35669,
+        "output": 1693
       },
-      "costUsd": 0.011354,
-      "latencyMs": 0,
-      "apiCalls": 1,
-      "toolCalls": [],
+      "costUsd": 0.088268,
+      "latencyMs": 13871,
+      "apiCalls": 2,
+      "toolCalls": [
+        "lookup_order",
+        "lookup_order",
+        "search_kb"
+      ],
       "effort": "high",
       "diagnosis": {
         "source": "local",
         "kind": "miss",
-        "text": "Miss: system prompt changed (timestamp, request id); also effort changed (xhigh to high). (Local prefix diff.)"
+        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (xhigh to high). (Local prefix diff: the API reported no divergence, but this request read 0 cached tokens.)"
       }
     }
   ],
@@ -125,115 +149,122 @@
       "turn": 0,
       "side": "tuned",
       "user": "Hi, my order NW-48213 was supposed to arrive last week and it still isn't here. Where is it?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Hi Dana, I'm sorry about this. The carrier closed its trace on 11/27 and declared your package lost at the Denver hub. It won't be arriving.\n\nYou have two options for your Ridgeline 2-person tent:\n\n1. **Free replacement**, shipped expedited at no charge, subject to stock.\n2. **Full refund of $203.95**, which is the tent plus the $14.95 expedited shipping. It goes back to your original payment method and usually shows up in 3 to 10 business days, depending on your bank.\n\nWhich would you like?",
       "meters": {
-        "cacheRead": 0,
-        "cacheWrite5m": 3161,
+        "cacheRead": 4416,
+        "cacheWrite5m": 4681,
         "cacheWrite1h": 0,
-        "uncachedInput": 0,
-        "output": 250
+        "uncachedInput": 6,
+        "output": 376
       },
-      "costUsd": 0.0104025,
-      "latencyMs": 0,
-      "apiCalls": 1,
-      "toolCalls": [],
+      "costUsd": 0.0159161,
+      "latencyMs": 3870,
+      "apiCalls": 2,
+      "toolCalls": [
+        "lookup_order"
+      ],
       "effort": "low",
       "diagnosis": {
-        "source": "local",
+        "source": "api",
         "kind": "first",
-        "text": "First request: nothing to compare yet. (Local prefix diff.)"
+        "text": "First request: diagnostics opted in, nothing to compare yet."
       }
     },
     {
       "turn": 1,
       "side": "tuned",
       "user": "That's really frustrating, I needed that tent for a trip this weekend. What are my options?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "I know, that's bad timing, and I'm sorry. Here are the two options again, with the timing for your trip in mind.\n\n**Replacement:** We'd ship a new tent by expedited at no charge. Expedited takes 2 to 3 business days after it ships. That could get it to you by the weekend, but I can't promise a date, and it depends on stock. I can't see stock until I place the order.\n\n**Refund:** You'd get $203.95 back on your original payment method. If the weekend is too tight, you could use the refund to buy a tent elsewhere. The refund wouldn't get you a tent in time by itself.\n\nIf the trip is the priority, I'd suggest the replacement, as long as you're comfortable with the small risk it lands just after the weekend. If you'd rather not take that risk, the refund is the safer choice.\n\nTell me which one you want and I'll set it up.",
       "meters": {
-        "cacheRead": 3411,
-        "cacheWrite5m": 23,
+        "cacheRead": 4681,
+        "cacheWrite5m": 351,
         "cacheWrite1h": 0,
-        "uncachedInput": 0,
-        "output": 250
+        "uncachedInput": 4,
+        "output": 282
       },
-      "costUsd": 0.0028986,
-      "latencyMs": 0,
+      "costUsd": 0.0041736,
+      "latencyMs": 3118,
       "apiCalls": 1,
       "toolCalls": [],
       "effort": "low",
       "diagnosis": {
-        "source": "local",
+        "source": "api",
         "kind": "hit",
-        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+        "text": "No divergence: prefix replayed byte for byte."
       }
     },
     {
       "turn": 2,
       "side": "tuned",
       "user": "I'd rather just get my money back at this point. Can you refund the tent and the shipping I paid?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Done, Dana. I've refunded **$203.95** (the $189.00 tent plus the $14.95 shipping) to your original payment method. The confirmation number is RF-4BFZ0V.\n\nCard refunds usually show up within 3 to 10 business days, depending on your bank.\n\nI'm sorry again about the trip. I hope you find a tent in time.",
       "meters": {
-        "cacheRead": 3684,
-        "cacheWrite5m": 25,
+        "cacheRead": 10381,
+        "cacheWrite5m": 495,
         "cacheWrite1h": 0,
-        "uncachedInput": 0,
-        "output": 250
+        "uncachedInput": 6,
+        "output": 225
       },
-      "costUsd": 0.0029309,
-      "latencyMs": 0,
-      "apiCalls": 1,
-      "toolCalls": [],
+      "costUsd": 0.0045376,
+      "latencyMs": 2136,
+      "apiCalls": 2,
+      "toolCalls": [
+        "issue_refund"
+      ],
       "effort": "low",
       "diagnosis": {
-        "source": "local",
+        "source": "api",
         "kind": "hit",
-        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+        "text": "No divergence: prefix replayed byte for byte."
       }
     },
     {
       "turn": 3,
       "side": "tuned",
       "user": "Thanks. One more thing: the headlamp from my earlier order NW-47790 stopped turning on after two weeks. Can I get a refund for that too?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Yes, and I'm sorry that one failed too. A headlamp that dies after two weeks is defective.\n\nI've refunded **$39.00**, the price of the Summit 400 headlamp, to your original payment method. The confirmation number is RF-1YMTN0. It usually shows up within 3 to 10 business days, depending on your bank.\n\nYou don't need to send the headlamp back to get this refund. The $6.95 standard shipping on that order isn't part of a defective-item refund, so it isn't included.",
       "meters": {
-        "cacheRead": 3959,
-        "cacheWrite5m": 34,
+        "cacheRead": 17153,
+        "cacheWrite5m": 629,
         "cacheWrite1h": 0,
-        "uncachedInput": 0,
-        "output": 250
+        "uncachedInput": 8,
+        "output": 385
       },
-      "costUsd": 0.0029809000000000003,
-      "latencyMs": 0,
-      "apiCalls": 1,
-      "toolCalls": [],
+      "costUsd": 0.0071538,
+      "latencyMs": 3972,
+      "apiCalls": 3,
+      "toolCalls": [
+        "lookup_order",
+        "issue_refund"
+      ],
       "effort": "low",
       "diagnosis": {
-        "source": "local",
+        "source": "api",
         "kind": "hit",
-        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+        "text": "No divergence: prefix replayed byte for byte."
       }
     },
     {
       "turn": 4,
       "side": "tuned",
       "user": "Great. When will I actually see the money, and can you give me a short summary of everything you did today?",
-      "reply": "(Placeholder: no live reply recorded yet.)",
+      "reply": "Both refunds go to your original payment method. Card refunds usually take 3 to 10 business days to appear, depending on your bank. They may show up on different days.\n\nHere's what I did today:\n\n- **NW-48213 (Ridgeline 2-person tent):** The carrier declared the package lost. I refunded **$203.95**, which is the $189.00 tent plus $14.95 shipping. Confirmation RF-4BFZ0V.\n- **NW-47790 (Summit 400 headlamp):** It stopped working after two weeks. I refunded **$39.00**, the item price. Confirmation RF-1YMTN0. You don't need to return it.\n\nThe total refunded is **$242.95**.\n\nIf either refund hasn't appeared after 10 business days, contact us with the confirmation numbers and we'll look into it.",
       "meters": {
-        "cacheRead": 4243,
-        "cacheWrite5m": 27,
+        "cacheRead": 6156,
+        "cacheWrite5m": 195,
         "cacheWrite1h": 0,
-        "uncachedInput": 0,
-        "output": 250
+        "uncachedInput": 4,
+        "output": 267
       },
-      "costUsd": 0.0029918,
-      "latencyMs": 0,
+      "costUsd": 0.0037811,
+      "latencyMs": 2149,
       "apiCalls": 1,
       "toolCalls": [],
       "effort": "low",
       "diagnosis": {
-        "source": "local",
+        "source": "api",
         "kind": "hit",
-        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+        "text": "No divergence: prefix replayed byte for byte."
       }
     }
   ]

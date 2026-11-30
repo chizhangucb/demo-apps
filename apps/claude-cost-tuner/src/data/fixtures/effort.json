@@ -1,44 +1,44 @@
 {
-  "kind": "placeholder",
+  "kind": "recorded",
   "date": "2026-11-30",
   "model": "claude-sonnet-5-5",
   "question": "Order NW-48213 (expedited, $189 tent plus $14.95 shipping, promised 2026-11-24) was declared lost on 2026-11-27. The customer also wants $40 goodwill because they missed a trip, and already received a $10 store credit last month on a different order. Under Northwind policy, exactly what can support issue without escalating, what needs escalation, and why?",
-  "note": "Placeholder, not measured. No API key was available at build time, so no answers were recorded. Run the sweep live, or record it with `bun run record`.",
+  "note": "Recorded from a real live sweep.",
   "rows": [
     {
       "effort": "low",
-      "output": null,
-      "costUsd": null,
-      "latencyMs": null,
-      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+      "output": 2019,
+      "costUsd": 0.0290505,
+      "latencyMs": 16389,
+      "answer": "Here's how I'd break it down. I haven't pulled the order record, so check `refunded_so_far` and that the tent isn't a freight shipment before issuing anything.\n\n**Support can issue without escalating**\n\n1. **Lost package resolution (the customer chooses one).** The item total is $189, under the $250 limit.\n   - Replacement: a free expedited replacement, subject to stock.\n   - Refund: $203.95 ($189 tent + $14.95 shipping) to the original payment method, reason `lost_package`.\n2. **Expedited guarantee.** The package was promised 11/24 and is still undelivered after the 11/25 and 11/27 business days (11/26 is Thanksgiving), so it's more than one business day late. That means a full shipping fee refund of $14.95 plus a $10 store credit.\n   - If they choose the full refund in item 1, the $14.95 is already included, so don't pay it twice. They'd get the $10 store credit on top.\n   - If they choose the replacement, refund the $14.95 and add the $10 credit.\n3. **Goodwill, up to $20.** The missed trip is a genuinely bad experience that the policy doesn't otherwise cover, and goodwill is allowed once per order, up to $20.\n\n**Needs escalation**\n\n- **The other $20 of the $40 request.** Goodwill is capped at $20 per order, so the extra is `over_limit` (or `policy_exception`). I wouldn't promise it.\n- **Goodwill on top of a full refund.** If they take the $203.95 refund, adding any goodwill refund would push total refunds above `total_paid` ($203.95), which also requires escalation. With the replacement option, the $14.95 plus $20 goodwill stays well within what they paid, so there's no issue.\n\n**Not a factor**\n\nThe $10 credit from last month was on a different order. Goodwill and the guarantee are applied per order, so it doesn't reduce anything here.\n\n**Next steps**\n\nIf you escalate, tell the customer the claims team will reply by email within one business day. I'd also confirm the exact amounts and where they'll appear: refunds go to the original payment method, and store credit is issued separately and never expires."
     },
     {
       "effort": "medium",
-      "output": null,
-      "costUsd": null,
-      "latencyMs": null,
-      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+      "output": 1874,
+      "costUsd": 0.019102099999999997,
+      "latencyMs": 14650,
+      "answer": "Short version: the lost tent and the late-shipping remedies are all within support authority. The $40 goodwill is not, and part of it can't be issued even as a $20 goodwill.\n\n**Support can issue without escalating (customer's choice)**\n- **Lost package:** The affected item total is $189, under the $250 limit. The customer can choose:\n  - a free expedited replacement tent (subject to stock), or\n  - a full refund of $189 for the tent plus $14.95 shipping, $203.95 total, back to the original payment method.\n- **Expedited guarantee:** The package is undelivered and more than one business day past its 11/24 promise. Thanksgiving doesn't count as a business day, but it's still two business days late by end of day 11/27. That means a $10 store credit, plus the $14.95 shipping refund if they take the replacement. If they take the full refund, the shipping is already covered in it, so don't refund it twice.\n- **The $10 credit last month:** It was on a different order, so it doesn't affect any of this. The guarantee and the goodwill cap both work per order.\n\n**Needs escalation, and why**\n- **The $40 goodwill ask:** Goodwill is capped at $20 per order, once per order, and only for a genuinely bad experience that policy doesn't otherwise cover. A missed trip plausibly qualifies, but $40 is double the limit.\n- **Even $20 goodwill, if they pick the full refund:** $203.95 plus $20 would exceed the $189 + $14.95 they paid. Any refund that pushes an order's total refunds above total_paid must be escalated. If they pick the replacement, $14.95 plus $20 goodwill stays within what they paid, so I could issue the $20 myself.\n- **Anything beyond $20:** Escalate it as over_limit or policy_exception. The claims team replies by email within one business day.\n\n**Before issuing anything**\n- Run lookup_order to confirm the status is \"lost\", the shipping method is not freight, and refunded_so_far is $0, so nothing is paid twice.\n- Don't offer goodwill proactively. Only bring it up because the customer asked."
     },
     {
       "effort": "high",
-      "output": null,
-      "costUsd": null,
-      "latencyMs": null,
-      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+      "output": 196,
+      "costUsd": 0.0023221,
+      "latencyMs": 1988,
+      "answer": "Let me pull up the order first so I'm working from the actual record rather than the details as relayed.\n\n\n<invoke name=\"lookup_order\">\n<parameter name=\"order_id\">NW-48213</parameter>\n</invoke>\nebelow"
     },
     {
       "effort": "xhigh",
-      "output": null,
-      "costUsd": null,
-      "latencyMs": null,
-      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+      "output": 491,
+      "costUsd": 0.0052721,
+      "latencyMs": 4369,
+      "answer": "I'll pull up the order first so I'm working from the actual record, not just the summary.\n\n\n<invoke name=\"lookup_order\">\n<parameter name=\"order_id\">NW-48213</parameter>\n</invoke>"
     },
     {
       "effort": "max",
-      "output": null,
-      "costUsd": null,
-      "latencyMs": null,
-      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+      "output": 16000,
+      "costUsd": 0.1603621,
+      "latencyMs": 113096,
+      "answer": "(No text returned.)"
     }
   ]
 }
