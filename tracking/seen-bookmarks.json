@@ -1,5 +1,13 @@
 {
-  "proposed": [],
+  "proposed": [
+    {
+      "id": "2046556609585795084",
+      "title": "emilkowalski/skills: MIT-licensed agent skills that give coding agents animation and UI taste (easing, duration, choreography, review-animations, learn-taste; ~61.5K GitHub stars) github.com/emilkowalski/skills, essay emilkowal.ski/ui/agents-with-taste",
+      "url": "https://x.com/emilkowalski/status/2046556609585795084",
+      "slug": "agent-taste-lab",
+      "date": "2026-11-30"
+    }
+  ],
   "built": [
     {
       "id": "2125300304648470767",
