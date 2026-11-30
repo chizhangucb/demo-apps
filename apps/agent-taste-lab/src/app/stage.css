@@ -1,0 +1,84 @@
+/* Layout and look of the demo stages. Motion lives only in the recipes (src/lib/moments.ts). */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.stage {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: oklch(0.985 0 0);
+  background-image: radial-gradient(oklch(0.88 0 0) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.06);
+}
+
+.stage .surface {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 0.06), 0 8px 24px -6px oklch(0 0 0 / 0.16);
+}
+
+/* Modal */
+.stage .launch { position: absolute; left: 16px; top: 16px; }
+.stage .backdrop { position: absolute; inset: 0; background: oklch(0.2 0 0 / 0.28); pointer-events: none; }
+.stage .modal {
+  position: absolute; inset: 0; margin: auto; width: min(250px, 80%); height: 150px;
+  padding: 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.stage .modal:not([data-open]) { pointer-events: none; }
+.stage .modal h4 { font-weight: 600; font-size: 14px; }
+.stage .modal p { font-size: 12px; color: oklch(0.5 0 0); line-height: 1.45; }
+.stage .modal .actions { margin-top: auto; display: flex; justify-content: flex-end; gap: 6px; }
+
+/* Shared small buttons inside stages (no motion of their own) */
+.stage .chip {
+  font-size: 12px; font-weight: 500; height: 30px; padding: 0 12px; border-radius: 8px;
+  background: white; box-shadow: 0 0 0 1px oklch(0 0 0 / 0.1), 0 1px 2px oklch(0 0 0 / 0.06);
+}
+.stage .chip.dark { background: oklch(0.2 0 0); color: white; box-shadow: none; }
+
+/* Dropdown */
+.stage .trigger { position: absolute; left: 20px; top: 20px; }
+.stage .menu, .stage .ghost { position: absolute; left: 20px; top: 58px; width: 190px; height: 148px; }
+.stage .menu { padding: 4px; }
+.stage .menu:not([data-open]) { pointer-events: none; }
+.stage .menu li { font-size: 13px; padding: 7px 10px; border-radius: 7px; list-style: none; }
+.stage .menu li:first-child { background: oklch(0.96 0 0); }
+.stage .ghost { border: 1px dashed oklch(0.75 0 0); border-radius: 12px; pointer-events: none; }
+.stage .ghost .dot {
+  position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 99px;
+  background: oklch(0.63 0.2 25); box-shadow: 0 0 0 3px oklch(0.63 0.2 25 / 0.2);
+}
+.stage[data-side="default"] .ghost .dot { left: 50%; top: 50%; }
+.stage[data-side="skills"] .ghost .dot { left: 0; top: 0; }
+.stage .ghost span { position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: oklch(0.55 0 0); }
+
+/* Toasts */
+.stage .toaster { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 52px; }
+.stage .toast {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 13px;
+}
+.stage .toast b { font-weight: 600; }
+.stage .toast small { margin-left: auto; color: oklch(0.55 0 0); font-size: 11px; }
+.stage .toast[data-gone] { visibility: hidden; }
+
+/* List */
+.stage .list { position: absolute; inset: 16px; overflow: hidden; }
+.stage .row {
+  height: 40px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  font-size: 13px; overflow: hidden; width: 100%; text-align: left; cursor: pointer;
+}
+.stage .row i { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.stage .row small { margin-left: auto; color: oklch(0.55 0 0); font-size: 11px; }
+
+/* Button */
+.stage .press-area { position: absolute; inset: 0; display: grid; place-items: center; }
+.stage .btn {
+  --btn-hover: oklch(0.32 0 0);
+  height: 44px; padding: 0 22px; border-radius: 10px; font-weight: 500; font-size: 14px;
+  background: oklch(0.2 0 0); color: white; cursor: pointer; user-select: none;
+}
