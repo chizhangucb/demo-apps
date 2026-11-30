@@ -1,0 +1,44 @@
+{
+  "kind": "placeholder",
+  "date": "2026-11-30",
+  "model": "claude-sonnet-5-5",
+  "question": "Order NW-48213 (expedited, $189 tent plus $14.95 shipping, promised 2026-11-24) was declared lost on 2026-11-27. The customer also wants $40 goodwill because they missed a trip, and already received a $10 store credit last month on a different order. Under Northwind policy, exactly what can support issue without escalating, what needs escalation, and why?",
+  "note": "Placeholder, not measured. No API key was available at build time, so no answers were recorded. Run the sweep live, or record it with `bun run record`.",
+  "rows": [
+    {
+      "effort": "low",
+      "output": null,
+      "costUsd": null,
+      "latencyMs": null,
+      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+    },
+    {
+      "effort": "medium",
+      "output": null,
+      "costUsd": null,
+      "latencyMs": null,
+      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+    },
+    {
+      "effort": "high",
+      "output": null,
+      "costUsd": null,
+      "latencyMs": null,
+      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+    },
+    {
+      "effort": "xhigh",
+      "output": null,
+      "costUsd": null,
+      "latencyMs": null,
+      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+    },
+    {
+      "effort": "max",
+      "output": null,
+      "costUsd": null,
+      "latencyMs": null,
+      "answer": "(Not recorded yet. Run the sweep live to read the answer at this level.)"
+    }
+  ]
+}

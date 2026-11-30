@@ -1,14 +1,13 @@
 {
-  "proposed": [
+  "proposed": [],
+  "built": [
     {
       "id": "2097369738968195513",
       "title": "Claude Platform cost and performance tuning: prompt cache hit rate (byte-exact prefix, volatile values out, pre-warm, 1h TTL, cache diagnostics API), /claude-api prompt-audit for prompt anti-patterns (Anthropic: -14.6% cost, +5.3% accuracy on average), and effort calibration; github.com/anthropics/skills/tree/main/skills/claude-api",
       "url": "https://x.com/ClaudeDevs/status/2097369738968195513",
       "slug": "claude-cost-tuner",
       "date": "2026-11-30"
-    }
-  ],
-  "built": [
+    },
     {
       "id": "2046556609585795084",
       "title": "emilkowalski/skills: MIT-licensed agent skills that give coding agents animation and UI taste (easing, duration, choreography, review-animations, learn-taste; ~61.5K GitHub stars) github.com/emilkowalski/skills, essay emilkowal.ski/ui/agents-with-taste",

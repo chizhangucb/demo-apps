@@ -1,0 +1,240 @@
+{
+  "kind": "placeholder",
+  "date": "2026-11-30",
+  "model": "claude-sonnet-5-5",
+  "note": "Placeholder, not measured. No API key was available when this app was built, so these rows are modeled: input sizes from a local estimate of the real prompts (about 4 characters per token), cache behavior from the documented rules, one API call per turn and a nominal 250 output tokens per reply. The miss explanations come from a real local diff of the prompts each side would send. Run live, or record a fixture with `bun run record`, for real numbers.",
+  "leaky": [
+    {
+      "turn": 0,
+      "side": "leaky",
+      "user": "Hi, my order NW-48213 was supposed to arrive last week and it still isn't here. Where is it?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 0,
+        "cacheWrite5m": 0,
+        "cacheWrite1h": 0,
+        "uncachedInput": 3318,
+        "output": 250
+      },
+      "costUsd": 0.009136,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "high",
+      "diagnosis": {
+        "source": "local",
+        "kind": "first",
+        "text": "First request: nothing to compare yet. (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 1,
+      "side": "leaky",
+      "user": "That's really frustrating, I needed that tent for a trip this weekend. What are my options?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 0,
+        "cacheWrite5m": 0,
+        "cacheWrite1h": 0,
+        "uncachedInput": 3591,
+        "output": 250
+      },
+      "costUsd": 0.009682,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "max",
+      "diagnosis": {
+        "source": "local",
+        "kind": "miss",
+        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (high to max). (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 2,
+      "side": "leaky",
+      "user": "I'd rather just get my money back at this point. Can you refund the tent and the shipping I paid?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 0,
+        "cacheWrite5m": 0,
+        "cacheWrite1h": 0,
+        "uncachedInput": 3866,
+        "output": 250
+      },
+      "costUsd": 0.010232,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "medium",
+      "diagnosis": {
+        "source": "local",
+        "kind": "miss",
+        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (max to medium). (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 3,
+      "side": "leaky",
+      "user": "Thanks. One more thing: the headlamp from my earlier order NW-47790 stopped turning on after two weeks. Can I get a refund for that too?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 0,
+        "cacheWrite5m": 0,
+        "cacheWrite1h": 0,
+        "uncachedInput": 4150,
+        "output": 250
+      },
+      "costUsd": 0.0108,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "xhigh",
+      "diagnosis": {
+        "source": "local",
+        "kind": "miss",
+        "text": "Miss: tools changed (order shuffled); also system prompt changed (timestamp, request id); effort changed (medium to xhigh). (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 4,
+      "side": "leaky",
+      "user": "Great. When will I actually see the money, and can you give me a short summary of everything you did today?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 0,
+        "cacheWrite5m": 0,
+        "cacheWrite1h": 0,
+        "uncachedInput": 4427,
+        "output": 250
+      },
+      "costUsd": 0.011354,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "high",
+      "diagnosis": {
+        "source": "local",
+        "kind": "miss",
+        "text": "Miss: system prompt changed (timestamp, request id); also effort changed (xhigh to high). (Local prefix diff.)"
+      }
+    }
+  ],
+  "tuned": [
+    {
+      "turn": 0,
+      "side": "tuned",
+      "user": "Hi, my order NW-48213 was supposed to arrive last week and it still isn't here. Where is it?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 0,
+        "cacheWrite5m": 3161,
+        "cacheWrite1h": 0,
+        "uncachedInput": 0,
+        "output": 250
+      },
+      "costUsd": 0.0104025,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "low",
+      "diagnosis": {
+        "source": "local",
+        "kind": "first",
+        "text": "First request: nothing to compare yet. (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 1,
+      "side": "tuned",
+      "user": "That's really frustrating, I needed that tent for a trip this weekend. What are my options?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 3411,
+        "cacheWrite5m": 23,
+        "cacheWrite1h": 0,
+        "uncachedInput": 0,
+        "output": 250
+      },
+      "costUsd": 0.0028986,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "low",
+      "diagnosis": {
+        "source": "local",
+        "kind": "hit",
+        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 2,
+      "side": "tuned",
+      "user": "I'd rather just get my money back at this point. Can you refund the tent and the shipping I paid?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 3684,
+        "cacheWrite5m": 25,
+        "cacheWrite1h": 0,
+        "uncachedInput": 0,
+        "output": 250
+      },
+      "costUsd": 0.0029309,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "low",
+      "diagnosis": {
+        "source": "local",
+        "kind": "hit",
+        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 3,
+      "side": "tuned",
+      "user": "Thanks. One more thing: the headlamp from my earlier order NW-47790 stopped turning on after two weeks. Can I get a refund for that too?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 3959,
+        "cacheWrite5m": 34,
+        "cacheWrite1h": 0,
+        "uncachedInput": 0,
+        "output": 250
+      },
+      "costUsd": 0.0029809000000000003,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "low",
+      "diagnosis": {
+        "source": "local",
+        "kind": "hit",
+        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+      }
+    },
+    {
+      "turn": 4,
+      "side": "tuned",
+      "user": "Great. When will I actually see the money, and can you give me a short summary of everything you did today?",
+      "reply": "(Placeholder: no live reply recorded yet.)",
+      "meters": {
+        "cacheRead": 4243,
+        "cacheWrite5m": 27,
+        "cacheWrite1h": 0,
+        "uncachedInput": 0,
+        "output": 250
+      },
+      "costUsd": 0.0029918,
+      "latencyMs": 0,
+      "apiCalls": 1,
+      "toolCalls": [],
+      "effort": "low",
+      "diagnosis": {
+        "source": "local",
+        "kind": "hit",
+        "text": "No divergence: prefix replayed byte for byte. (Local prefix diff.)"
+      }
+    }
+  ]
+}
