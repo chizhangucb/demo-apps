@@ -24,7 +24,7 @@ Also in the app:
 First load shows a finished run from `src/data/fixtures/`. Every view labels where its data came from:
 
 - **Recorded run, date:** a real live run saved with `bun run record`. The numbers are the API's `usage` fields, not edited by hand.
-- **Placeholder run, date:** modeled, not measured. Input sizes come from a local estimate of the real prompts (about 4 characters per token). Cache behavior follows the documented rules. Each turn counts as one call with a nominal 250 output tokens. The miss explanations come from a real local diff of the prompts. **The fixtures in this commit are placeholders**, because the build environment had no API key. Record real ones after deploy with `bun run record`.
+- **Placeholder run, date:** modeled, not measured. Input sizes come from a local estimate of the real prompts (about 4 characters per token). Cache behavior follows the documented rules. Each turn counts as one call with a nominal 250 output tokens. The miss explanations come from a real local diff of the prompts. The build PR shipped placeholders because the build environment had no API key; the current fixtures were recorded with `bun run record` on 2026-11-30 (real `usage` numbers, no hand edits).
 - **Live run:** "Run live" plays both sides turn by turn against the API, with the mock tool loop on the server.
 
 ## Run

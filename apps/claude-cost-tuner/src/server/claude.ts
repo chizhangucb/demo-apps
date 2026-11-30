@@ -67,6 +67,15 @@ function textOf(content: Anthropic.Beta.BetaContentBlock[]): string {
   return content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n").trim();
 }
 
+/** Copy of the history with thinking and redacted_thinking blocks removed from assistant turns. */
+export function withoutThinking(messages: Msg[]): Msg[] {
+  return messages.map((m) => {
+    if (m.role !== "assistant" || typeof m.content === "string") return m;
+    const content = m.content.filter((b) => b.type !== "thinking" && b.type !== "redacted_thinking");
+    return { ...m, content: content.length ? content : [{ type: "text" as const, text: "(no text)" }] };
+  });
+}
+
 export interface TurnInput {
   side: Side;
   turn: number;
@@ -126,7 +135,9 @@ export async function runTurn(input: TurnInput, env: Env = process.env): Promise
       max_tokens: built.maxTokens,
       system: built.system,
       tools: built.tools,
-      messages,
+      // Thinking blocks are bound to the prefix they were made with. The leaky side changes its system
+      // prompt every request, so the API rejects replayed blocks; drop them, as the API error advises.
+      messages: input.side === "leaky" ? withoutThinking(messages) : messages,
       output_config: { effort: built.effort },
       ...(built.autoCache ? { cache_control: { type: "ephemeral" as const } } : {}),
     };
@@ -151,6 +162,11 @@ export async function runTurn(input: TurnInput, env: Env = process.env): Promise
       firstDiagnosis = useDiagnostics
         ? explainApiDiagnostics(res.diagnostics as never, prevId === null, local)
         : { ...local, text: `${local.text} (API diagnostics unavailable; local prefix diff.)` };
+      // The API can report no divergence for a request that read nothing from cache (seen on the
+      // leaky side, which sends no cache_control). Do not call that a hit; show the local diff.
+      if (useDiagnostics && firstDiagnosis.kind === "hit" && metersFromUsage(res.usage).cacheRead === 0 && local.kind !== "hit") {
+        firstDiagnosis = { ...local, text: `${local.text} (Local prefix diff: the API reported no divergence, but this request read 0 cached tokens.)` };
+      }
     }
     prevId = res.id;
     prevPrefix = snap;
