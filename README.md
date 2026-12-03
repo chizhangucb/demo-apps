@@ -36,3 +36,4 @@ Each demo is deployed as its own Vercel project with **Root Directory** set to `
 | Jev Inbox Triage | `apps/jev-inbox-triage` | https://jev-inbox-triage.vercel.app | Vercel; live Jev via server-side `OPENROUTER_API_KEY` |
 
 <!-- vercel build-skip test, safe to delete -->
+<!-- vercel build-skip test 2 -->
