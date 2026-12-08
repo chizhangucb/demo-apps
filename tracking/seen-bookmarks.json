@@ -1,5 +1,13 @@
 {
-  "proposed": [],
+  "proposed": [
+    {
+      "id": "2129608621751505135",
+      "title": "MFlashKV: MiniMax's MIT-licensed NVMe I/O engine that lets GPU (Hopper+) or Ascend 950 kernels read and write 4 KiB KV cache blocks straight on SSD; per GB HBM $220, DRAM $10-34, SSD $1.25; 768-session MiniMax-M4 replay matched all-HBM at 14.2 ms median per output token (github.com/MiniMax-AI/MFlashKV, ~2.3K stars)",
+      "url": "https://x.com/RyanLeeMiniMax/status/2129608621751505135",
+      "slug": "mflashkv-tier-lab",
+      "date": "2026-12-08"
+    }
+  ],
   "built": [
     {
       "id": "2097369738968195513",
