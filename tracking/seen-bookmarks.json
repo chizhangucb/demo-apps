@@ -1,13 +1,6 @@
 {
   "proposed": [
     {
-      "id": "2129608621751505135",
-      "title": "MFlashKV: MiniMax's MIT-licensed NVMe I/O engine that lets GPU (Hopper+) or Ascend 950 kernels read and write 4 KiB KV cache blocks straight on SSD; per GB HBM $220, DRAM $10-34, SSD $1.25; 768-session MiniMax-M4 replay matched all-HBM at 14.2 ms median per output token (github.com/MiniMax-AI/MFlashKV, ~2.3K stars)",
-      "url": "https://x.com/RyanLeeMiniMax/status/2129608621751505135",
-      "slug": "mflashkv-tier-lab",
-      "date": "2026-12-08"
-    },
-    {
       "id": "2130012198521167876",
       "title": "Live imitation: Stanford IRIS (Chelsea Finn) method that teaches a robot a new task from random weights while you demo and correct it (HG-DAgger data rule, diffusion policy trained live at 6,800 to 7,700 examples/s, 11.8 ms median query); 88 to 100% success on seven of nine bimanual tasks in 17 to 40 minutes (github.com/Aneeshers/live-imitation, ~94 stars, no license file)",
       "url": "https://x.com/aneeshers/status/2130012198521167876",
@@ -16,6 +9,13 @@
     }
   ],
   "built": [
+    {
+      "id": "2129608621751505135",
+      "title": "MFlashKV: MiniMax's MIT-licensed NVMe I/O engine that lets GPU (Hopper+) or Ascend 950 kernels read and write 4 KiB KV cache blocks straight on SSD; per GB HBM $220, DRAM $10-34, SSD $1.25; 768-session MiniMax-M4 replay matched all-HBM at 14.2 ms median per output token (github.com/MiniMax-AI/MFlashKV, ~2.3K stars)",
+      "url": "https://x.com/RyanLeeMiniMax/status/2129608621751505135",
+      "slug": "mflashkv-tier-lab",
+      "date": "2026-12-08"
+    },
     {
       "id": "2097369738968195513",
       "title": "Claude Platform cost and performance tuning: prompt cache hit rate (byte-exact prefix, volatile values out, pre-warm, 1h TTL, cache diagnostics API), /claude-api prompt-audit for prompt anti-patterns (Anthropic: -14.6% cost, +5.3% accuracy on average), and effort calibration; github.com/anthropics/skills/tree/main/skills/claude-api",
