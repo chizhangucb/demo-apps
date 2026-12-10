@@ -6,6 +6,13 @@
       "url": "https://x.com/RyanLeeMiniMax/status/2129608621751505135",
       "slug": "mflashkv-tier-lab",
       "date": "2026-12-08"
+    },
+    {
+      "id": "2130012198521167876",
+      "title": "Live imitation: Stanford IRIS (Chelsea Finn) method that teaches a robot a new task from random weights while you demo and correct it (HG-DAgger data rule, diffusion policy trained live at 6,800 to 7,700 examples/s, 11.8 ms median query); 88 to 100% success on seven of nine bimanual tasks in 17 to 40 minutes (github.com/Aneeshers/live-imitation, ~94 stars, no license file)",
+      "url": "https://x.com/aneeshers/status/2130012198521167876",
+      "slug": "live-imitation-lab",
+      "date": "2026-12-10"
     }
   ],
   "built": [
