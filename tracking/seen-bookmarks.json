@@ -1,14 +1,13 @@
 {
-  "proposed": [
+  "proposed": [],
+  "built": [
     {
       "id": "2128862564201423214",
-      "title": "LeVJEPA scaling laws (Yale sous-group) - video JEPA encoder scaling law, open models",
+      "title": "LeVJEPA scaling laws (Yale sous-group): video JEPA encoder scaling law, open models; 10x compute on fresh data gives 5.0x encoder and 2.2x clips vs Chinchilla 2.86x and 3.49x (github.com/sous-group/lejepa-scaling, 7 stars, MIT plus CC BY-NC 4.0 parts)",
       "url": "https://x.com/ZeyiAndyLiu/status/2128862564201423214",
       "slug": "jepa-scaling-lab",
       "date": "2026-12-11"
-    }
-  ],
-  "built": [
+    },
     {
       "id": "2130012198521167876",
       "title": "Live imitation: Stanford IRIS (Chelsea Finn) method that teaches a robot a new task from random weights while you demo and correct it (HG-DAgger data rule, diffusion policy trained live at 6,800 to 7,700 examples/s, 11.8 ms median query); 88 to 100% success on seven of nine bimanual tasks in 17 to 40 minutes (github.com/Aneeshers/live-imitation, ~94 stars, no license file)",
