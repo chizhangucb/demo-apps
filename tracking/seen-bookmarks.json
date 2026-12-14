@@ -1,5 +1,13 @@
 {
-  "proposed": [],
+  "proposed": [
+    {
+      "id": "2130680115957047485",
+      "title": "Robota-RSI: a coding agent rewrites a robot harness (strategy plus a 42-tool library) from execution feedback with model weights fixed; Opus 5.5 on RoboDojo 9.1% to 49.4%, 62.2% cheaper per episode, transfers to GPT-6.2 Astra (40.0% to 65.3%) (robota-ai.github.io/robota-rsi, arxiv 2612.13193, github.com/robota-ai/robota-rsi, no license file)",
+      "url": "https://x.com/yunongliu1/status/2130680115957047485",
+      "slug": "robota-harness-lab",
+      "date": "2026-12-14"
+    }
+  ],
   "built": [
     {
       "id": "2128862564201423214",
