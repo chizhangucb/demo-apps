@@ -193,7 +193,7 @@ def fetch_live(ticker):
     set_identity(identity())
     try:
         company = Company(ticker)
-    except Exception as e:  # noqa: BLE001
+    except LookupError as e:  # edgartools CompanyNotFoundError; anything else is an outage and falls back to the sample
         raise LensError("unknown_ticker", f"No SEC filer found for {ticker}.") from e
     if getattr(company, "not_found", False):
         raise LensError("unknown_ticker", f"No SEC filer found for {ticker}.")

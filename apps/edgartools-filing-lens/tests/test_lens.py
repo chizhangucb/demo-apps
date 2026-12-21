@@ -101,6 +101,14 @@ class LookupTest(unittest.TestCase):
         self.assertEqual((first["cached"], second["cached"], first["ticker"]), (False, True, "KO"))
 
 
+class OutageTest(unittest.TestCase):
+    def test_constructor_outage_is_not_unknown_ticker(self):
+        # Only a LookupError means "no such filer"; a network failure must fall back to the sample.
+        cache = lens.TickerCache(lambda t: (_ for _ in ()).throw(ConnectionError("sec down")))
+        body, status, _ = lens.lookup("AAPL", cache)
+        self.assertEqual((status, body["source"]), (200, "sample"))
+
+
 class SampleTest(unittest.TestCase):
     def setUp(self):
         with open(SAMPLE) as f:
