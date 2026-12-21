@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "bun install",
+  "buildCommand": "bun run build",
+  "functions": {
+    "api/filing.py": {
+      "includeFiles": "{python,data}/**",
+      "excludeFiles": "{tests,node_modules,.next,src,scripts}/**",
+      "maxDuration": 60
+    }
+  }
+}

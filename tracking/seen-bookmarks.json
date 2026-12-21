@@ -1,14 +1,13 @@
 {
-  "proposed": [
+  "proposed": [],
+  "built": [
     {
       "id": "2110323328044974147",
       "title": "EdgarTools (dgunning/edgartools, MIT, ~3K stars): Python library that reads SEC 10-K, 10-Q, 8-K and 13F filings into financial statements; first of six open-source stock research projects in the post",
       "url": "https://x.com/_zheergen/status/2110323328044974147",
       "slug": "edgartools-filing-lens",
       "date": "2026-12-21"
-    }
-  ],
-  "built": [
+    },
     {
       "id": "2130680115957047485",
       "title": "Robota-RSI: a coding agent rewrites a robot harness (strategy plus a 42-tool library) from execution feedback with model weights fixed; Opus 5.5 on RoboDojo 9.1% to 49.4%, 62.2% cheaper per episode, transfers to GPT-6.2 Astra (40.0% to 65.3%) (robota-ai.github.io/robota-rsi, arxiv 2612.13193, github.com/robota-ai/robota-rsi, no license file)",
