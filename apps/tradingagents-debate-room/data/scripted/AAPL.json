@@ -1,0 +1,53 @@
+[
+  {
+    "role": "market",
+    "text": "AAPL closed at 342.89 on 2026-12-23. That is below its 50 day average of 345.64 and the 50 day sits above the 200 day at 311.49, so the trend reads mixed. RSI is 50.2, neither stretched nor washed out. Price sits in the top third of the 52 week range of 246.63 to 358.54."
+  },
+  {
+    "role": "quant",
+    "text": "The returns are +0.09% over one month, +1.74% over three months and +25.29% over a year. Thirty day volatility is 20.57% annualised and the worst drawdown in the past year was -12.71%. That is a calm tape, so moves here tend to be slow."
+  },
+  {
+    "role": "bull",
+    "text": "I hear the Market Analyst, and I still see a case to own AAPL. Three month return of +1.74% shows buyers are in control. The last month at +0.09% says the turn may have begun. The Quant Analyst's -12.71% drawdown has already been paid by anyone buying here."
+  },
+  {
+    "role": "bear",
+    "text": "Bull, you are leaning on one number at a time. Price at 342.89 is under the 50 day at 345.64, and that is where rallies get sold. The 50 day over the 200 day at 311.49 helps you, yet crosses lag. Volatility of 20.57% and a -12.71% drawdown say this can hurt fast, and we have no fundamentals in the sample to justify paying up."
+  },
+  {
+    "role": "bull2",
+    "text": "Bear, fair point on volatility: 20.57% is real and I will not wave it away. But a -12.71% drawdown also shows the price already took the pain once. With +1.74% over three months, the trend is on my side. I am not claiming certainty, only that the risk is priced in the range of 246.63 to 358.54."
+  },
+  {
+    "role": "trader",
+    "text": "Weighing both sides, I propose HOLD on AAPL: no new money, keep any existing position small. The scorecard I use gives the trend, momentum, RSI of 50.2 and volatility of 20.57% one vote each, and it nets to no edge. I want the risk team to push on the size."
+  },
+  {
+    "role": "risk_aggressive",
+    "text": "Doing nothing is too timid. The range of 246.63 to 358.54 is wide enough that a small active position pays for itself."
+  },
+  {
+    "role": "risk_conservative",
+    "text": "Aggressive, I disagree. A -12.71% drawdown and 20.57% volatility mean the first mistake is the expensive one. Holding is acceptable, but I would cap it, since there is no fundamentals view in this sample."
+  },
+  {
+    "role": "risk_neutral",
+    "text": "Both of you are right about something. The numbers that carry the most weight are the +1.74% three month return and the position against the 50 day at 345.64. They disagree with each other, which is exactly why the trader's size is modest. I side with the conservative view on size and the trader on direction."
+  },
+  {
+    "role": "pm",
+    "text": "Decision: HOLD AAPL. The scorecard nets 1, the trader and the neutral referee agree, and the conservative size limit stands.",
+    "memo": {
+      "rating": "HOLD",
+      "thesis": "AAPL shows mixed signals, so the edge is too small to add money.",
+      "reasons": [
+        "Close 342.89 against the 50 day 345.64 and the 200 day 311.49.",
+        "Three month return +1.74% and one year return +25.29%.",
+        "Thirty day volatility 20.57% and a -12.71% worst drawdown."
+      ],
+      "changeMyMind": "A close above 345.64, the 50 day average, that holds.",
+      "size": "no new money, keep any existing position small"
+    }
+  }
+]

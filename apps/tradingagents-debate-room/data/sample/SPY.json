@@ -1,0 +1,18 @@
+{
+  "ticker": "SPY",
+  "name": "SPDR S&P 500 ETF",
+  "asOf": "2026-12-23",
+  "fetchedAt": "2026-12-23",
+  "source": "Yahoo Finance chart endpoint, daily closes",
+  "close": 732.53,
+  "ret1m": 6.19,
+  "ret3m": -4.59,
+  "ret1y": 7.63,
+  "high52": 779.09,
+  "low52": 631.97,
+  "sma50": 740.15,
+  "sma200": 736.45,
+  "rsi14": 53.59,
+  "vol30": 26.07,
+  "maxDrawdown1y": -11.62
+}

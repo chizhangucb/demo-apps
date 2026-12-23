@@ -1,0 +1,53 @@
+[
+  {
+    "role": "market",
+    "text": "NVDA closed at 138.57 on 2026-12-23. That is below its 50 day average of 170.63 and the 50 day sits below the 200 day at 198.53, so the trend reads down. RSI is 44.52, neither stretched nor washed out. Price sits in the bottom third of the 52 week range of 119.22 to 239.24."
+  },
+  {
+    "role": "quant",
+    "text": "The returns are +10.39% over one month, -38.55% over three months and -23.44% over a year. Thirty day volatility is 111.78% annualised and the worst drawdown in the past year was -50.17%. That is a very wide swing range, so sizing matters more than direction."
+  },
+  {
+    "role": "bull",
+    "text": "I hear the Market Analyst, and I still see a case to own NVDA. The -38.55% three month return is the price of a reset, and resets create entries. The last month at +10.39% says the turn may have begun. The Quant Analyst's -50.17% drawdown has already been paid by anyone buying here."
+  },
+  {
+    "role": "bear",
+    "text": "Bull, you are leaning on one number at a time. Price at 138.57 is under the 50 day at 170.63, and that is where rallies get sold. The 50 day is below the 200 day at 198.53, which is the trend working against you. Volatility of 111.78% and a -50.17% drawdown say this can hurt fast, and we have no fundamentals in the sample to justify paying up."
+  },
+  {
+    "role": "bull2",
+    "text": "Bear, fair point on volatility: 111.78% is real and I will not wave it away. But a -50.17% drawdown also shows the price already took the pain once. I concede the -38.55% three month return does not help me, so I would only act on confirmation above the 50 day at 170.63. I am not claiming certainty, only that the risk is priced in the range of 119.22 to 239.24."
+  },
+  {
+    "role": "trader",
+    "text": "Weighing both sides, I propose SELL on NVDA: reducing to zero in steps. The scorecard I use gives the trend, momentum, RSI of 44.52 and volatility of 111.78% one vote each, and it nets to a clear negative. I want the risk team to push on the size."
+  },
+  {
+    "role": "risk_aggressive",
+    "text": "Selling everything is too timid on the upside. A +10.39% month shows the tape can turn, and exiting at 138.57 locks in the loss."
+  },
+  {
+    "role": "risk_conservative",
+    "text": "Aggressive, I disagree. A -50.17% drawdown and 111.78% volatility mean the first mistake is the expensive one. The plan to scale out is right, because a sharp bounce can happen against us at any time."
+  },
+  {
+    "role": "risk_neutral",
+    "text": "Both of you are right about something. The numbers that carry the most weight are the -38.55% three month return and the position against the 50 day at 170.63. They agree with the trader's direction. I side with the conservative view on size and the trader on direction."
+  },
+  {
+    "role": "pm",
+    "text": "Decision: SELL NVDA. The scorecard nets -4, the trader and the neutral referee agree, and the conservative size limit stands.",
+    "memo": {
+      "rating": "SELL",
+      "thesis": "NVDA has trend and momentum working against it, and volatility makes holding expensive.",
+      "reasons": [
+        "Close 138.57 against the 50 day 170.63 and the 200 day 198.53.",
+        "Three month return -38.55% and one year return -23.44%.",
+        "Thirty day volatility 111.78% and a -50.17% worst drawdown."
+      ],
+      "changeMyMind": "A close above 170.63, the 50 day average, that holds.",
+      "size": "reducing to zero in steps"
+    }
+  }
+]

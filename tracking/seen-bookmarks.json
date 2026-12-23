@@ -3,6 +3,13 @@
   "built": [
     {
       "id": "2051192535998173601",
+      "title": "TradingAgents (TauricResearch/TradingAgents, Apache-2.0, ~127K stars; paper arxiv 2412.20138): multi-agent LLM trading desk of analysts, bull and bear researchers, risk debaters and a portfolio manager",
+      "url": "https://x.com/heynavtoor/status/2051192535998173601",
+      "slug": "tradingagents-debate-room",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "2051192535998173601",
       "title": "TradingView Lightweight Charts (tradingview/lightweight-charts, Apache-2.0, ~18K stars): fast, small HTML5 canvas financial charts library",
       "url": "https://x.com/heynavtoor/status/2051192535998173601",
       "slug": "lightweight-charts-replay",

@@ -1,0 +1,18 @@
+{
+  "ticker": "NVDA",
+  "name": "NVIDIA",
+  "asOf": "2026-12-23",
+  "fetchedAt": "2026-12-23",
+  "source": "Yahoo Finance chart endpoint, daily closes",
+  "close": 138.57,
+  "ret1m": 10.39,
+  "ret3m": -38.55,
+  "ret1y": -23.44,
+  "high52": 239.24,
+  "low52": 119.22,
+  "sma50": 170.63,
+  "sma200": 198.53,
+  "rsi14": 44.52,
+  "vol30": 111.78,
+  "maxDrawdown1y": -50.17
+}
