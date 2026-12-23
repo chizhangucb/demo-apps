@@ -1,0 +1,18 @@
+{
+  "ticker": "AAPL",
+  "name": "Apple",
+  "asOf": "2026-12-23",
+  "fetchedAt": "2026-12-23",
+  "source": "Yahoo Finance chart endpoint, daily closes",
+  "close": 342.89,
+  "ret1m": 0.09,
+  "ret3m": 1.74,
+  "ret1y": 25.29,
+  "high52": 358.54,
+  "low52": 246.63,
+  "sma50": 345.64,
+  "sma200": 311.49,
+  "rsi14": 50.2,
+  "vol30": 20.57,
+  "maxDrawdown1y": -12.71
+}

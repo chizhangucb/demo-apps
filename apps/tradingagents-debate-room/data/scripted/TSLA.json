@@ -1,0 +1,53 @@
+[
+  {
+    "role": "market",
+    "text": "TSLA closed at 393.33 on 2026-12-23. That is above its 50 day average of 382.09 and the 50 day sits above the 200 day at 379.02, so the trend reads up. RSI is 55.24, neither stretched nor washed out. Price sits in the middle of the 52 week range of 298.32 to 488.73."
+  },
+  {
+    "role": "quant",
+    "text": "The returns are +13.74% over one month, +3.48% over three months and -18.26% over a year. Thirty day volatility is 62.79% annualised and the worst drawdown in the past year was -38.96%. That is a very wide swing range, so sizing matters more than direction."
+  },
+  {
+    "role": "bull",
+    "text": "I hear the Market Analyst, and I still see a case to own TSLA. Three month return of +3.48% shows buyers are in control. The last month at +13.74% says the turn may have begun. The Quant Analyst's -38.96% drawdown has already been paid by anyone buying here."
+  },
+  {
+    "role": "bear",
+    "text": "Bull, you are leaning on one number at a time. Price is above the 50 day at 382.09, but that is a short window. The 50 day over the 200 day at 379.02 helps you, yet crosses lag. Volatility of 62.79% and a -38.96% drawdown say this can hurt fast, and we have no fundamentals in the sample to justify paying up."
+  },
+  {
+    "role": "bull2",
+    "text": "Bear, fair point on volatility: 62.79% is real and I will not wave it away. But a -38.96% drawdown also shows the price already took the pain once. With +3.48% over three months, the trend is on my side. I am not claiming certainty, only that the risk is priced in the range of 298.32 to 488.73."
+  },
+  {
+    "role": "trader",
+    "text": "Weighing both sides, I propose BUY on TSLA: a starter position of about one third of a full size. The scorecard I use gives the trend, momentum, RSI of 55.24 and volatility of 62.79% one vote each, and it nets to a clear positive. I want the risk team to push on the size."
+  },
+  {
+    "role": "risk_aggressive",
+    "text": "That size is too timid. At 393.33 with a one year return of -18.26% we are leaving return on the table, and the drawdown of -38.96% is the cost of admission."
+  },
+  {
+    "role": "risk_conservative",
+    "text": "Aggressive, I disagree. A -38.96% drawdown and 62.79% volatility mean the first mistake is the expensive one. Start smaller than the trader says and add only after a close above the 200 day at 379.02."
+  },
+  {
+    "role": "risk_neutral",
+    "text": "Both of you are right about something. The numbers that carry the most weight are the +3.48% three month return and the position against the 50 day at 382.09. They agree with the trader's direction. I side with the conservative view on size and the trader on direction."
+  },
+  {
+    "role": "pm",
+    "text": "Decision: BUY TSLA. The scorecard nets 2, the trader and the neutral referee agree, and the conservative size limit stands.",
+    "memo": {
+      "rating": "BUY",
+      "thesis": "TSLA has trend and momentum behind it, and the risk is manageable at a small size.",
+      "reasons": [
+        "Close 393.33 against the 50 day 382.09 and the 200 day 379.02.",
+        "Three month return +3.48% and one year return -18.26%.",
+        "Thirty day volatility 62.79% and a -38.96% worst drawdown."
+      ],
+      "changeMyMind": "A close below 382.09, the 50 day average.",
+      "size": "a starter position of about one third of a full size"
+    }
+  }
+]

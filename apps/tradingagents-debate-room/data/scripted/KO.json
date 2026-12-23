@@ -1,0 +1,53 @@
+[
+  {
+    "role": "market",
+    "text": "KO closed at 93.5 on 2026-12-23. That is below its 50 day average of 94.94 and the 50 day sits above the 200 day at 85.55, so the trend reads mixed. RSI is 44.2, neither stretched nor washed out. Price sits in the top third of the 52 week range of 67.54 to 99.48."
+  },
+  {
+    "role": "quant",
+    "text": "The returns are -3.6% over one month, +6.14% over three months and +33.45% over a year. Thirty day volatility is 15.95% annualised and the worst drawdown in the past year was -8.5%. That is a calm tape, so moves here tend to be slow."
+  },
+  {
+    "role": "bull",
+    "text": "I hear the Market Analyst, and I still see a case to own KO. Three month return of +6.14% shows buyers are in control. Even after -3.6% over a month, the one year return of +33.45% shows the longer story is not broken. The Quant Analyst's -8.5% drawdown has already been paid by anyone buying here."
+  },
+  {
+    "role": "bear",
+    "text": "Bull, you are leaning on one number at a time. Price at 93.5 is under the 50 day at 94.94, and that is where rallies get sold. The 50 day over the 200 day at 85.55 helps you, yet crosses lag. Volatility of 15.95% and a -8.5% drawdown say this can hurt fast, and we have no fundamentals in the sample to justify paying up."
+  },
+  {
+    "role": "bull2",
+    "text": "Bear, fair point on volatility: 15.95% is real and I will not wave it away. But a -8.5% drawdown also shows the price already took the pain once. With +6.14% over three months, the trend is on my side. I am not claiming certainty, only that the risk is priced in the range of 67.54 to 99.48."
+  },
+  {
+    "role": "trader",
+    "text": "Weighing both sides, I propose HOLD on KO: no new money, keep any existing position small. The scorecard I use gives the trend, momentum, RSI of 44.2 and volatility of 15.95% one vote each, and it nets to no edge. I want the risk team to push on the size."
+  },
+  {
+    "role": "risk_aggressive",
+    "text": "Doing nothing is too timid. The range of 67.54 to 99.48 is wide enough that a small active position pays for itself."
+  },
+  {
+    "role": "risk_conservative",
+    "text": "Aggressive, I disagree. A -8.5% drawdown and 15.95% volatility mean the first mistake is the expensive one. Holding is acceptable, but I would cap it, since there is no fundamentals view in this sample."
+  },
+  {
+    "role": "risk_neutral",
+    "text": "Both of you are right about something. The numbers that carry the most weight are the +6.14% three month return and the position against the 50 day at 94.94. They disagree with each other, which is exactly why the trader's size is modest. I side with the conservative view on size and the trader on direction."
+  },
+  {
+    "role": "pm",
+    "text": "Decision: HOLD KO. The scorecard nets 1, the trader and the neutral referee agree, and the conservative size limit stands.",
+    "memo": {
+      "rating": "HOLD",
+      "thesis": "KO shows mixed signals, so the edge is too small to add money.",
+      "reasons": [
+        "Close 93.5 against the 50 day 94.94 and the 200 day 85.55.",
+        "Three month return +6.14% and one year return +33.45%.",
+        "Thirty day volatility 15.95% and a -8.5% worst drawdown."
+      ],
+      "changeMyMind": "A close above 94.94, the 50 day average, that holds.",
+      "size": "no new money, keep any existing position small"
+    }
+  }
+]

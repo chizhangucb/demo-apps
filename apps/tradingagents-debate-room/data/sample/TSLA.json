@@ -1,0 +1,18 @@
+{
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "asOf": "2026-12-23",
+  "fetchedAt": "2026-12-23",
+  "source": "Yahoo Finance chart endpoint, daily closes",
+  "close": 393.33,
+  "ret1m": 13.74,
+  "ret3m": 3.48,
+  "ret1y": -18.26,
+  "high52": 488.73,
+  "low52": 298.32,
+  "sma50": 382.09,
+  "sma200": 379.02,
+  "rsi14": 55.24,
+  "vol30": 62.79,
+  "maxDrawdown1y": -38.96
+}

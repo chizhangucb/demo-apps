@@ -1,0 +1,18 @@
+{
+  "ticker": "KO",
+  "name": "Coca-Cola",
+  "asOf": "2026-12-23",
+  "fetchedAt": "2026-12-23",
+  "source": "Yahoo Finance chart endpoint, daily closes",
+  "close": 93.5,
+  "ret1m": -3.6,
+  "ret3m": 6.14,
+  "ret1y": 33.45,
+  "high52": 99.48,
+  "low52": 67.54,
+  "sma50": 94.94,
+  "sma200": 85.55,
+  "rsi14": 44.2,
+  "vol30": 15.95,
+  "maxDrawdown1y": -8.5
+}
