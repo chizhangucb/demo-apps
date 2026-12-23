@@ -63,10 +63,20 @@ export function DebateRoom() {
       return;
     }
     setRunning(true);
-    const res = await fetch(`/api/room?ticker=${ticker}`);
-    const room = await res.json();
+    let res: Response;
+    let room: { error?: string; snapshot?: Snapshot; scripted?: Turn[] };
+    try {
+      res = await fetch(`/api/room?ticker=${ticker}`);
+      room = await res.json();
+    } catch {
+      if (runId.current === id) {
+        setError("Could not load the room. Check your connection.");
+        setRunning(false);
+      }
+      return;
+    }
     if (runId.current !== id) return;
-    if (!res.ok) {
+    if (!res.ok || !room.snapshot || !room.scripted) {
       setError(room.error ?? "Could not load the room.");
       setRunning(false);
       return;
