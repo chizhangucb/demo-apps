@@ -74,6 +74,7 @@ export function FrontierApp() {
   }, []);
 
   useEffect(() => {
+    seq.current += 1; // an older request that fails after this must not reset the new picks
     if (!isValidSelection(selected)) return;
     const t = setTimeout(() => solve(selected, measure, objective), 150);
     return () => clearTimeout(t);
