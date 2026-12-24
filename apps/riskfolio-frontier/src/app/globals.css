@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-desk: #eaeef2;
+  --color-sheet: #fbfcfd;
+  --color-ink: #14213d;
+  --color-muted: #5b667a;
+  --color-rule: #cbd3df;
+  --color-line: #1d3557;
+  --color-pick: #c2410c;
+  --color-pick-soft: #fde7da;
+  --color-calm: #0f766e;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-desk);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  background-image:
+    linear-gradient(to right, rgba(20, 33, 61, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 33, 61, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.figures {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  font-family: var(--font-display);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-pick);
+  outline-offset: 2px;
+}
