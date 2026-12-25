@@ -10,6 +10,7 @@ Each demo is deployed as its own Vercel project with **Root Directory** set to `
 
 | App | App directory | Public URL | Notes |
 | --- | --- | --- | --- |
+| Grid Lab | `apps/vectorbt-grid-lab` | https://vectorbt-grid-lab.vercel.app | Sweep every fast/slow moving-average crossover pair (3,858) in the browser into a return heatmap; click a cell for its equity curve vs buy and hold. Live TypeScript sweep on a bundled daily price snapshot. No key. |
 | Frontier Desk | `apps/riskfolio-frontier` | https://riskfolio-frontier.vercel.app | Efficient frontier and weights for 5 to 8 tickers. Live Python function (cvxpy + Clarabel), checked offline against Riskfolio-Lib. |
 | Replay Desk | `apps/lightweight-charts-replay` | https://lightweight-charts-replay.vercel.app | Replay real daily candles bar by bar on TradingView Lightweight Charts (Apache-2.0): candle/line/area, SMA, volume pane, crosshair, buy/sell markers. Live Yahoo daily data with a bundled sample fallback. No key. |
 | Filing Lens | `apps/edgartools-filing-lens` | https://edgartools-filing-lens.vercel.app | Vercel; type a US ticker and read the latest 10-K income statement, balance sheet and cash flow as tables, with a 5-year revenue and net income trend and a link to the filing on sec.gov; a Python function calls edgartools on SEC EDGAR, results are cached per ticker, and a bundled AAPL sample is labelled SAMPLE if the SEC is unreachable |
