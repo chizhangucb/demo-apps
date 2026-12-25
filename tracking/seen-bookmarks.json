@@ -3,6 +3,13 @@
   "built": [
     {
       "id": "2051192535998173601",
+      "title": "vectorbt (polakowo/vectorbt, Apache-2.0 with Commons Clause, ~10K stars): vectorised Python backtesting that sweeps whole parameter grids at once",
+      "url": "https://x.com/heynavtoor/status/2051192535998173601",
+      "slug": "vectorbt-grid-lab",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2051192535998173601",
       "title": "Riskfolio-Lib (dcajasn/Riskfolio-Lib, BSD-3-Clause, ~4.7K stars): portfolio optimization and quantitative strategic asset allocation in Python on cvxpy (mean-variance, CVaR, max drawdown and more)",
       "url": "https://x.com/heynavtoor/status/2051192535998173601",
       "slug": "riskfolio-frontier",
