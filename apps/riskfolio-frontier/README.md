@@ -49,3 +49,5 @@ uv run --python 3.12 --with-requirements requirements.txt python scripts/precomp
 ## Deploy
 
 Vercel project with root directory `apps/riskfolio-frontier`. Python 3.12 (`.python-version`), dependencies in `requirements.txt`, function config in `vercel.json`.
+
+Live demo: deployed from main on Vercel (root apps/riskfolio-frontier).
