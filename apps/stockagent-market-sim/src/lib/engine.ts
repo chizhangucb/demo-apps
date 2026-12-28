@@ -109,7 +109,8 @@ export class Market {
   private dayPrices: number[] = [START_PRICE];
 
   constructor(config: Config) {
-    this.config = config;
+    // Day numbers are integers: a fractional event day would never match and silently drop the news.
+    this.config = { ...config, eventDay: Math.round(config.eventDay) };
     this.traders = makeTraders(config.mix, config.seed);
   }
 

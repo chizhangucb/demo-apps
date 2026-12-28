@@ -158,7 +158,7 @@ export function Sim() {
           </label>
           <label className="text-xs text-dim">
             Lands on day
-            <input type="number" min={2} max={28} value={draft.eventDay} onChange={(e) => setDraft((d) => ({ ...d, eventDay: Math.min(28, Math.max(2, Number(e.target.value) || 2)) }))} className="num mt-1 block w-20 rounded border border-rule bg-ink px-2 py-2 text-sm text-white" />
+            <input type="number" min={2} max={28} value={draft.eventDay} onChange={(e) => setDraft((d) => ({ ...d, eventDay: Math.min(28, Math.max(2, Math.round(Number(e.target.value)) || 2)) }))} className="num mt-1 block w-20 rounded border border-rule bg-ink px-2 py-2 text-sm text-white" />
           </label>
           <label className="text-xs text-dim">
             Seed

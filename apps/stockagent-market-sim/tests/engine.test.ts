@@ -104,6 +104,13 @@ describe("market", () => {
     expect(Math.abs(c.maxGapPct)).toBeGreaterThan(1);
   });
 
+  test("a fractional event day is rounded, so the news still lands", () => {
+    const c = runComparison({ ...cfg, eventDay: 10.5 });
+    expect(c.withEvent.config.eventDay).toBe(11);
+    expect(c.withEvent.days[10].posts.some((p) => p.character === "wire")).toBe(true);
+    expect(c.divergeDay).not.toBeNull();
+  });
+
   test("a rate hike pushes the price down and a rate cut pushes it up", () => {
     const hike = runComparison(cfg);
     const cut = runComparison({ ...cfg, event: "rate-cut" });

@@ -49,7 +49,9 @@ export function compareRuns(withEvent: RunResult, without: RunResult): Compariso
   });
   const ev = withEvent.config.event;
   let summary: string;
-  if (ev === "none" || divergeDay === null) {
+  if (ev === "none" && divergeDay !== null) {
+    summary = "No event in either run, so any gap is model variation between the two independent runs.";
+  } else if (ev === "none" || divergeDay === null) {
     summary = "No event, so the two runs are the same market: the lines sit on top of each other.";
   } else {
     const best = [...rows].sort((x, y) => y.diffPct - x.diffPct)[0];
