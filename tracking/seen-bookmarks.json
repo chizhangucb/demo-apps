@@ -2,6 +2,13 @@
   "proposed": [],
   "built": [
     {
+      "id": "2110323328044974147",
+      "title": "StockAgent (MingyuJ666/Stockagent, ~726 stars, no license; arXiv 2407.18957, ACM TIST): multi-agent LLM stock trading simulator where traders with different characters post on a forum, trade and react to events like interest rate changes; second pick from the same post as EdgarTools",
+      "url": "https://x.com/_zheergen/status/2110323328044974147",
+      "slug": "stockagent-market-sim",
+      "date": "2026-12-28"
+    },
+    {
       "id": "2051192535998173601",
       "title": "vectorbt (polakowo/vectorbt, Apache-2.0 with Commons Clause, ~10K stars): vectorised Python backtesting that sweeps whole parameter grids at once",
       "url": "https://x.com/heynavtoor/status/2051192535998173601",
