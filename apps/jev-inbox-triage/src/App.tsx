@@ -226,14 +226,9 @@ export default function App() {
           <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
             <Inbox className="size-6" />
             Jev Inbox Triage
-            {provider === 'openrouter' && (
+            {provider === 'gateway' && (
               <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-                live · OpenRouter
-              </Badge>
-            )}
-            {provider === 'typesafe' && (
-              <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-                live · TypeSafe
+                live · AI Gateway
               </Badge>
             )}
             {provider === 'sample' && (
@@ -253,13 +248,10 @@ export default function App() {
         {provider === 'sample' && (
           <Alert>
             <KeyRound />
-            <AlertTitle>No API key set — showing sample heuristics</AlertTitle>
+            <AlertTitle>No AI Gateway sign-in — showing sample heuristics</AlertTitle>
             <AlertDescription>
-              For live Jev answers, put <code>OPENROUTER_API_KEY</code> (Jev
-              via OpenRouter, no TypeSafe waitlist needed) or{' '}
-              <code>TYPESAFE_API_KEY</code> in <code>.env</code> — or export
-              it — then restart <code>bun run dev</code>. OpenRouter takes
-              precedence if both are set.
+              For live Jev answers, run <code>vercel link</code> and{' '}
+              <code>vercel env pull</code>, then restart <code>bun run dev</code>.
             </AlertDescription>
           </Alert>
         )}
@@ -336,8 +328,7 @@ export default function App() {
                 </Badge>
               ) : (
                 <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-                  live via{' '}
-                  {payload.provider === 'openrouter' ? 'OpenRouter' : 'TypeSafe'}
+                  live via AI Gateway
                 </Badge>
               )}
             </div>

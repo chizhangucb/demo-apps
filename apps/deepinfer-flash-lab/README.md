@@ -18,8 +18,8 @@ Bookmark: https://x.com/deepseek_ai/status/2112476496283775135. Plan: [`PLAN.md`
 
 ### LIVE, SAMPLE, SIMULATION
 
-- **LIVE**: a key is set. `/api/chat` streams from the provider with `max_tokens` 800, a 20 s first-byte timeout and a 60 s total timeout. `/api/structured` uses JSON mode (DeepSeek `response_format: {"type": "json_object"}` with the schema and an example in the prompt; OpenRouter `json_schema`), 30 s timeout, then validates with Ajv. If a live call fails before any token arrives, the route falls back to the matching sample and says so.
-- **SAMPLE**: no key. Every preset answer and structured output was recorded from DeepSeek-V4.1-Flash via OpenRouter on Oct 22, 2026 (model id `deepseek/deepseek-v4.1-flash`) by `bun run samples` (`scripts/build-samples.ts`, needs `OPENROUTER_API_KEY`). Each chat preset was recorded twice, thinking off and thinking on. `data/samples/chat.json` keeps the streamed text exactly as it arrived plus the measured time to first token and the measured gap before each chunk; `data/samples/structured.json` keeps the raw JSON and the measured round trip. The server replays a run at its recorded pace and the browser measures the replay with the same code as LIVE. The model output is verbatim, so it can contain punctuation such as dashes that the app copy itself avoids. Everything is labelled SAMPLE.
+- **LIVE**: deployed on Vercel (or signed in locally), or a DeepSeek key is set. `/api/chat` streams from the provider with `max_tokens` 800, a 20 s first-byte timeout and a 60 s total timeout. `/api/structured` uses JSON mode (DeepSeek `response_format: {"type": "json_object"}` with the schema and an example in the prompt; AI Gateway `json_schema`), 30 s timeout, then validates with Ajv. If a live call fails before any token arrives, the route falls back to the matching sample and says so.
+- **SAMPLE**: no key and no sign-in. Every preset answer and structured output was recorded from DeepSeek-V4.1-Flash via OpenRouter on Oct 22, 2026 (model id `deepseek/deepseek-v4.1-flash`) by `bun run samples` (`scripts/build-samples.ts`, which now records through AI Gateway). Each chat preset was recorded twice, thinking off and thinking on. `data/samples/chat.json` keeps the streamed text exactly as it arrived plus the measured time to first token and the measured gap before each chunk; `data/samples/structured.json` keeps the raw JSON and the measured round trip. The server replays a run at its recorded pace and the browser measures the replay with the same code as LIVE. The model output is verbatim, so it can contain punctuation such as dashes that the app copy itself avoids. Everything is labelled SAMPLE.
 - **SIMULATION**: CH.04 and CH.05 are animations. Confidences, acceptance draws, the cost model and block lengths are made up for illustration; only the numbers carrying a source link are published figures.
 
 ## Run
@@ -39,10 +39,10 @@ Copy `.env.example` to `.env.local`.
 | Variable | Use |
 | --- | --- |
 | `DEEPSEEK_API_KEY` | Primary. `https://api.deepseek.com/chat/completions`, model `deepseek-flash` |
-| `OPENROUTER_API_KEY` | Fallback when no DeepSeek key. `https://openrouter.ai/api/v1/chat/completions`, model `deepseek/deepseek-v4.1-flash` |
-| `DEEPSEEK_MODEL`, `OPENROUTER_MODEL` | Model id overrides |
+| `VERCEL_OIDC_TOKEN` | Fallback when no DeepSeek key, no API key. `https://ai-gateway.vercel.sh/v1/chat/completions`, model `deepseek/deepseek-v4.1-flash`. On Vercel the token comes with each request |
+| `DEEPSEEK_MODEL`, `GATEWAY_MODEL` | Model id overrides |
 
-Keys are read only on the server. `/api/mode` returns the mode, provider and model id, never the key. With no keys the whole page works in SAMPLE mode. On Vercel, set Root Directory to `apps/deepinfer-flash-lab`.
+Keys are read only on the server. `/api/mode` returns the mode, provider and model id, never the key. Without a key or sign-in the whole page works in SAMPLE mode. On Vercel, set Root Directory to `apps/deepinfer-flash-lab`.
 
 ## Layout
 
@@ -50,7 +50,7 @@ Keys are read only on the server. `/api/mode` returns the mode, provider and mod
 - `src/lib/metrics.ts` TTFT, decode tokens/s, token estimate, rolling rate
 - `src/lib/mode.ts` mode resolution
 - `src/lib/validate.ts` Ajv validation with per-field results
-- `src/server/provider.ts` DeepSeek and OpenRouter clients, caps, timeouts, sample replay and fallback
+- `src/server/provider.ts` DeepSeek and AI Gateway clients, caps, timeouts, sample replay and fallback
 - `src/app/api/{chat,structured,mode}` routes
 - `src/components/lab/` the UI
 - `data/benchmarks.ts` every published number with its source URL

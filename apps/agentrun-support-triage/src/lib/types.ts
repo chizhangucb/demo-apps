@@ -65,7 +65,7 @@ export interface RunError {
 }
 
 export interface StatusResponse {
-  jev: 'typesafe' | 'openrouter' | null
+  jev: 'gateway' | null
   anthropic: boolean
   agentModel: string | null
   live: boolean

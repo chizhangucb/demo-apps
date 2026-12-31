@@ -28,9 +28,9 @@ export interface TriageResult {
 
 /**
  * Where answers come from, in precedence order:
- * OpenRouter key → TypeSafe key → local sample heuristics.
+ * AI Gateway when signed in, else local sample heuristics.
  */
-export type Provider = 'openrouter' | 'typesafe' | 'sample'
+export type Provider = 'gateway' | 'sample'
 
 export interface TriagePayload {
   provider: Provider

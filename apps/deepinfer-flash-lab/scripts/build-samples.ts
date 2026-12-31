@@ -1,23 +1,22 @@
 // Records the SAMPLE mode data from real calls to DeepSeek-V4.1-Flash via
-// OpenRouter: every chat preset with thinking off and with thinking on, and
+// Vercel AI Gateway: every chat preset with thinking off and with thinking on, and
 // every structured output preset. It stores the streamed text exactly as it
 // arrived plus the measured gap before each chunk, so SAMPLE mode replays the
 // real stream at its real pace. Writes data/samples/chat.json and
 // data/samples/structured.json.
-// Run: OPENROUTER_API_KEY=... bun run samples
+// Run: vercel env pull, then bun run samples (uses VERCEL_OIDC_TOKEN).
 
 import { CHAT_PRESETS, STRUCTURED_PRESETS } from "../data/samples/prompts";
 import { createSSEParser, parseChatChunk } from "../src/lib/sse";
-import { OPENROUTER_DEFAULT_MODEL, OPENROUTER_URL } from "../src/lib/mode";
+import { getVercelOidcToken } from "@vercel/oidc";
+import { GATEWAY_DEFAULT_MODEL, GATEWAY_URL } from "../src/lib/mode";
 import { validateJson } from "../src/lib/validate";
 import { structuredMessages } from "../src/lib/structured-prompt";
 
 // Same limits and request shapes as src/server/provider.ts.
 const MAX_TOKENS = 800;
-const key = process.env.OPENROUTER_API_KEY?.trim();
-if (!key) throw new Error("OPENROUTER_API_KEY is not set");
-const model = process.env.OPENROUTER_MODEL?.trim() || OPENROUTER_DEFAULT_MODEL;
-const headers = { "Content-Type": "application/json", Authorization: `Bearer ${key}`, "X-Title": "DeepInfer Flash Lab" };
+const model = process.env.GATEWAY_MODEL?.trim() || GATEWAY_DEFAULT_MODEL;
+const headers = { "Content-Type": "application/json", Authorization: `Bearer ${await getVercelOidcToken()}` };
 
 type Kind = "reasoning" | "content";
 export type RecordedRun = {
@@ -29,7 +28,7 @@ export type RecordedRun = {
 
 async function recordChat(prompt: string, thinking: boolean): Promise<RecordedRun> {
   const t0 = performance.now();
-  const res = await fetch(OPENROUTER_URL, {
+  const res = await fetch(GATEWAY_URL, {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -73,7 +72,7 @@ async function recordChat(prompt: string, thinking: boolean): Promise<RecordedRu
 
 async function recordStructured(schema: object, messages: unknown) {
   const t0 = performance.now();
-  const res = await fetch(OPENROUTER_URL, {
+  const res = await fetch(GATEWAY_URL, {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -114,7 +113,7 @@ for (const s of STRUCTURED_PRESETS) {
   structured[s.id] = { ...r, valid: v.valid };
 }
 
-const meta = { model, provider: "OpenRouter", recordedAt };
+const meta = { model, provider: "Vercel AI Gateway", recordedAt };
 await Bun.write(new URL("../data/samples/chat.json", import.meta.url), JSON.stringify({ meta, runs: chat }) + "\n");
 await Bun.write(new URL("../data/samples/structured.json", import.meta.url), JSON.stringify({ meta, runs: structured }, null, 2) + "\n");
 console.log("wrote data/samples/chat.json and data/samples/structured.json at", recordedAt);

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { getVercelOidcToken } from "@vercel/oidc";
+
 import { CHAT_PRESETS, RECORDED_RUNS, STRUCTURED_PRESETS, type StructuredPreset } from "../../data/samples/presets";
 import { resolveProvider, type ModeInfo, type ProviderConfig, SAMPLE_MODE } from "@/lib/mode";
 import { createSSEParser, parseChatChunk } from "@/lib/sse";
@@ -65,10 +67,9 @@ function chatBody(p: ProviderConfig, prompt: string, thinking: boolean) {
   return { ...base, reasoning: { enabled: thinking } };
 }
 
-function headers(p: ProviderConfig) {
-  const h: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${p.key}` };
-  if (p.mode === "openrouter") h["X-Title"] = "DeepInfer Flash Lab";
-  return h;
+async function headers(p: ProviderConfig): Promise<Record<string, string>> {
+  const key = p.mode === "gateway" ? await getVercelOidcToken() : p.key;
+  return { "Content-Type": "application/json", Authorization: `Bearer ${key}` };
 }
 
 async function* streamLive(p: ProviderConfig, prompt: string, thinking: boolean, signal: AbortSignal): AsyncGenerator<LabEvent> {
@@ -79,7 +80,7 @@ async function* streamLive(p: ProviderConfig, prompt: string, thinking: boolean,
   try {
     const res = await fetch(p.url, {
       method: "POST",
-      headers: headers(p),
+      headers: await headers(p),
       body: JSON.stringify(chatBody(p, prompt, thinking)),
       signal: ctrl.signal,
     });
@@ -110,7 +111,7 @@ async function* streamLive(p: ProviderConfig, prompt: string, thinking: boolean,
   }
 }
 
-// One chat run as a stream of LabEvents: live when a key is set, otherwise
+// One chat run as a stream of LabEvents: live when signed in or a key is set, otherwise
 // (or when the live call fails before any token) the recorded sample.
 export async function* runChat(
   env: Record<string, string | undefined>,
@@ -122,7 +123,7 @@ export async function* runChat(
   const fallbackId = preset?.id ?? CHAT_PRESETS[0].id;
 
   if (!p) {
-    const note = preset ? undefined : `Custom prompts need a key. Replaying the "${CHAT_PRESETS[0].title}" sample instead.`;
+    const note = preset ? undefined : `Custom prompts need live mode. Replaying the "${CHAT_PRESETS[0].title}" sample instead.`;
     yield { type: "meta", info: SAMPLE_MODE, sample: true, note };
     yield* replaySample(fallbackId, input.thinking, signal);
     yield { type: "done" };
@@ -188,7 +189,7 @@ export async function runStructured(
   try {
     const res = await fetch(p.url, {
       method: "POST",
-      headers: headers(p),
+      headers: await headers(p),
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(STRUCTURED_TIMEOUT_MS),
     });

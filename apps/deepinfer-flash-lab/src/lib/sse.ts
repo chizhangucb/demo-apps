@@ -55,7 +55,7 @@ export type ChatDelta = {
 };
 
 // Map one OpenAI-format chat.completion.chunk payload (DeepSeek and
-// OpenRouter both use it) to the pieces the lab cares about.
+// AI Gateway both use it) to the pieces the lab cares about.
 export function parseChatChunk(data: string): ChatDelta | null {
   if (data.trim() === "[DONE]") return { done: true };
   let json: unknown;

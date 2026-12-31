@@ -6,6 +6,7 @@ import {
   TypeSafeClient,
   TypeSafeError,
 } from '@typesafe-ai/sdk'
+import { getVercelOidcToken } from '@vercel/oidc'
 import {
   DEPARTMENTS,
   URGENCY_RUBRIC,
@@ -15,38 +16,30 @@ import {
   type TriageResult,
 } from '../shared/schema.js'
 
-// Jev is reachable two ways: directly via TypeSafe (waitlisted API key) or via
-// OpenRouter, which proxies System One at the same API shape — so the official
-// SDK works for both, only apiKey/baseURL differ.
-// https://openrouter.ai/docs/guides/community/typesafe-sdk
-const OPENROUTER_BASE_URL = 'https://openrouter.ai/api'
+// Jev is reached through Vercel AI Gateway, which serves the TypeSafe API shape,
+// so the official SDK works with the deployment's OIDC token. No API key.
+// https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe
+const GATEWAY_URL = 'https://ai-gateway.vercel.sh/typesafe'
+const JEV_MODEL = 'typesafe-ai/jev'
 
 interface ResolvedProvider {
   provider: Provider
-  makeClient?: () => TypeSafeClient
+  makeClient?: () => Promise<TypeSafeClient>
   label: string
 }
 
-/** Key precedence: OPENROUTER_API_KEY → TYPESAFE_API_KEY → sample heuristics. */
+/** Live on Vercel or with a pulled OIDC token; sample heuristics otherwise. */
 function resolveProvider(): ResolvedProvider {
-  const openrouterKey = process.env.OPENROUTER_API_KEY?.trim()
-  if (openrouterKey) {
+  if (process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN?.trim()) {
     return {
-      provider: 'openrouter',
-      label: 'OpenRouter',
-      makeClient: () =>
+      provider: 'gateway',
+      label: 'AI Gateway',
+      makeClient: async () =>
         new TypeSafeClient({
-          apiKey: openrouterKey,
-          baseURL: OPENROUTER_BASE_URL,
+          apiKey: await getVercelOidcToken(),
+          baseURL: GATEWAY_URL,
+          defaultModel: JEV_MODEL,
         }),
-    }
-  }
-  const typesafeKey = process.env.TYPESAFE_API_KEY?.trim()
-  if (typesafeKey) {
-    return {
-      provider: 'typesafe',
-      label: 'TypeSafe',
-      makeClient: () => new TypeSafeClient(),
     }
   }
   return { provider: 'sample', label: 'sample heuristics' }
@@ -85,7 +78,7 @@ export async function triageMessages(
     }
   }
 
-  const client = makeClient()
+  const client = await makeClient()
   let model = client.defaultModel
   const results = await Promise.all(
     trimmed.map(async (message) => {
@@ -125,8 +118,8 @@ export async function triageMessages(
 }
 
 // --- Sample mode -----------------------------------------------------------
-// Deterministic keyword heuristics used only when neither OPENROUTER_API_KEY
-// nor TYPESAFE_API_KEY is set, so the UI stays demoable without a key.
+// Deterministic keyword heuristics used only without an AI Gateway sign-in,
+// so the UI stays demoable without one.
 
 const KEYWORDS: Record<Department, string[]> = {
   billing: ['charge', 'charged', 'invoice', 'refund', 'payment', 'card', 'subscription', 'billed', 'price'],

@@ -1,16 +1,16 @@
 import 'server-only'
 import { APIError, TypeSafeClient, choice, noul, score } from '@typesafe-ai/sdk'
+import { getVercelOidcToken } from '@vercel/oidc'
 import { QUESTIONS } from '@/lib/policy'
 import type { DoneAnswer, GateRequest, ModelPickAnswer, ModelTier, Provider, StatusResponse, ToolGateAnswer } from '@/lib/types'
 
-// Jev is reachable directly via TypeSafe or via OpenRouter (same API shape),
-// so one SDK serves both — only apiKey/baseURL differ.
-const OPENROUTER_BASE_URL = 'https://openrouter.ai/api'
+// Jev is reached through Vercel AI Gateway, which serves the TypeSafe API shape,
+// so the official SDK works with the deployment's OIDC token. No API key.
+const GATEWAY_URL = 'https://ai-gateway.vercel.sh/typesafe'
+const JEV_MODEL = 'typesafe-ai/jev'
 
 function provider(): Provider | null {
-  if (process.env.OPENROUTER_API_KEY?.trim()) return 'openrouter'
-  if (process.env.TYPESAFE_API_KEY?.trim()) return 'typesafe'
-  return null
+  return process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN?.trim() ? 'gateway' : null
 }
 
 export function getStatus(): StatusResponse {
@@ -18,11 +18,9 @@ export function getStatus(): StatusResponse {
   return { live: Boolean(p), provider: p }
 }
 
-function client(): TypeSafeClient {
-  const p = provider()
-  if (p === 'openrouter') return new TypeSafeClient({ apiKey: process.env.OPENROUTER_API_KEY!.trim(), baseURL: OPENROUTER_BASE_URL })
-  if (p === 'typesafe') return new TypeSafeClient({ apiKey: process.env.TYPESAFE_API_KEY!.trim() })
-  throw new Error('Live mode needs OPENROUTER_API_KEY or TYPESAFE_API_KEY on the server.')
+async function client(): Promise<TypeSafeClient> {
+  if (!provider()) throw new Error('Live mode needs an AI Gateway sign-in on the server.')
+  return new TypeSafeClient({ apiKey: await getVercelOidcToken(), baseURL: GATEWAY_URL, defaultModel: JEV_MODEL })
 }
 
 const MODEL_QUESTIONS = {
@@ -37,7 +35,7 @@ export async function askGate(req: GateRequest): Promise<ModelPickAnswer | ToolG
   if (!task) throw new Error('Task is empty.')
   try {
     if (req.gate === 'model') {
-      const { answers } = await client().systemOne({ state: { task }, questions: MODEL_QUESTIONS })
+      const { answers } = await (await client()).systemOne({ state: { task }, questions: MODEL_QUESTIONS })
       return {
         choice: answers.tier.choice as ModelTier,
         confidence: answers.tier.confidence,
@@ -46,13 +44,13 @@ export async function askGate(req: GateRequest): Promise<ModelPickAnswer | ToolG
       }
     }
     if (req.gate === 'tool') {
-      const { answers } = await client().systemOne({
+      const { answers } = await (await client()).systemOne({
         state: { task, tool: req.call.tool.slice(0, 100), args: req.call.args.slice(0, 500) },
         questions: TOOL_QUESTIONS,
       })
       return { noul: answers.unsafe.noul }
     }
-    const { answers } = await client().systemOne({
+    const { answers } = await (await client()).systemOne({
       state: { task, tool_results: req.evidence.slice(0, 10).map((e) => e.slice(0, 500)), answer: req.answer.slice(0, 2000) },
       questions: DONE_QUESTIONS,
     })

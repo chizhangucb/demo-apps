@@ -2,8 +2,8 @@
 // interpreter (@parcha/agentrun-dsl) runs the control flow; this file only
 // supplies the host adapters it asks for:
 //   runEffect → the `kb.search` tool (local KB, never the network)
-//   runJudge  → scripted fixture/heuristic, or live Jev via @parcha/agentrun-jev
-//   runNode   → scripted investigation, or a live Claude agent via Anthropic
+//   runJudge  → scripted fixture/heuristic, or live Jev via @parcha/agentrun-jev and AI Gateway
+//   runNode   → scripted investigation, or a live Claude agent via AI Gateway
 import 'server-only'
 import Anthropic from '@anthropic-ai/sdk'
 import { getVercelOidcToken } from '@vercel/oidc'
@@ -49,7 +49,7 @@ const KB = kbData as KbArticle[]
 const TICKETS = ticketData as TicketFixture[]
 const WORKFLOW = supportTriageWorkflow as unknown as Workflow
 const BRANCHES: Branch[] = ['resolve', 'investigate', 'escalate']
-const OPENROUTER_BASE_URL = 'https://openrouter.ai/api'
+const JEV_MODEL = 'typesafe-ai/jev'
 const AGENT_MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5'
 
 export function seedTickets(): SeedTicket[] {
@@ -57,9 +57,7 @@ export function seedTickets(): SeedTicket[] {
 }
 
 function jevProvider(): StatusResponse['jev'] {
-  if (process.env.OPENROUTER_API_KEY?.trim()) return 'openrouter'
-  if (process.env.TYPESAFE_API_KEY?.trim()) return 'typesafe'
-  return null
+  return liveEnabled() ? 'gateway' : null
 }
 
 export function getStatus(): StatusResponse {
@@ -146,16 +144,11 @@ function heuristicInvestigation(ticket: string, hits: KbHit[]) {
 
 // --- live adapters ----------------------------------------------------------
 
-function liveJudge(): NonNullable<WorkflowDeps['runJudge']> | null {
-  const provider = jevProvider()
-  if (provider === 'openrouter') {
-    return createJevRunner({ apiKey: process.env.OPENROUTER_API_KEY!.trim(), baseURL: OPENROUTER_BASE_URL, timeoutMs: 30_000 })
-  }
-  if (provider === 'typesafe') return createJevRunner({ timeoutMs: 30_000 })
-  return null
+async function liveJudge(): Promise<NonNullable<WorkflowDeps['runJudge']>> {
+  return createJevRunner({ apiKey: await getVercelOidcToken(), baseURL: `${GATEWAY_URL}/typesafe`, model: JEV_MODEL, timeoutMs: 30_000 })
 }
 
-/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+/** Jev and Claude are reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
 export const GATEWAY_URL = 'https://ai-gateway.vercel.sh'
 
 /** On Vercel the token comes with each request; locally `vercel env pull` puts it in the env. */
@@ -202,7 +195,7 @@ export async function runTriage({ ticketId, ticket, live }: { ticketId?: string;
   const fixture = TICKETS.find((t) => t.id === ticketId && t.ticket === text)
   const status = getStatus()
   const useLive = live && status.live
-  const jev = useLive ? liveJudge() : null
+  const jev = useLive && status.jev ? await liveJudge() : null
   const claude = useLive && status.anthropic
 
   const trace: TraceEntry[] = []

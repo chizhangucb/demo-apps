@@ -1,6 +1,6 @@
 export type ModelTier = 'fast' | 'powerful'
 export type Mode = 'scripted' | 'live'
-export type Provider = 'openrouter' | 'typesafe'
+export type Provider = 'gateway'
 
 export interface ToolCall {
   tool: string

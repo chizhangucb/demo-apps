@@ -18,19 +18,18 @@ bun test        # scripted runner verdicts
 
 ## Modes
 
-- **Scripted (default, no keys).** Three seeded tasks in `data/tasks.json` carry canned Jev probabilities, tool calls and draft answers. Together they cover a fast model and a powerful one, allowed and denied tool calls, and an answer that is done and one that is not. Pasted tasks fall back to small keyword heuristics plus a canned agent plan. No network, no secrets.
-- **Live (optional).** With a key on the server, the same three questions go to real Jev through `POST /api/gate` (`@typesafe-ai/sdk` → `systemOne`), and the same policy decides. The agent's tool plan and draft answer stay simulated. Without a key the UI shows a degraded banner and stays scripted.
+- **Scripted (default, no sign-in).** Three seeded tasks in `data/tasks.json` carry canned Jev probabilities, tool calls and draft answers. Together they cover a fast model and a powerful one, allowed and denied tool calls, and an answer that is done and one that is not. Pasted tasks fall back to small keyword heuristics plus a canned agent plan. No network, no secrets.
+- **Live (optional).** With an AI Gateway sign-in on the server, the same three questions go to real Jev through `POST /api/gate` (`@typesafe-ai/sdk` → `systemOne`), and the same policy decides. The agent's tool plan and draft answer stay simulated. Without one the UI shows a degraded banner and stays scripted.
 
 The **Policy** panel exposes all four thresholds (model confidence floor, complexity cutoff, tool deny cutoff, done cutoff). Nudge one and re-run to see verdicts flip.
 
 ## Env
 
-See `.env.example`. Every key is optional and read only server-side.
+See `.env.example`. No API keys. Live Jev (`typesafe-ai/jev`) goes through Vercel AI Gateway with the Vercel OIDC token.
 
 | Var | Purpose |
 | --- | --- |
-| `OPENROUTER_API_KEY` | Live Jev via OpenRouter. Preferred when both are set. |
-| `TYPESAFE_API_KEY` | Direct TypeSafe key. Used only if OpenRouter is unset. |
+| `VERCEL_OIDC_TOKEN` | Local only: `vercel link` then `vercel env pull`. On Vercel it comes with each request. |
 
 No chat-model keys: the control plane is Jev only.
 
@@ -43,12 +42,12 @@ This ships a **thin Pi-shaped runner** (`src/lib/harness.ts`), not the official 
 - `data/tasks.json`: seeded tasks with scripted Jev answers
 - `src/lib/harness.ts`: the loop, the three hooks and the policy logic
 - `src/lib/scripted.ts` / `src/lib/live.ts`: scripted and live deciders (same interface)
-- `src/server/jev.ts`, `src/app/api/{gate,status}`: serverless Jev calls (key precedence above)
+- `src/server/jev.ts`, `src/app/api/{gate,status}`: serverless Jev calls through AI Gateway
 - `src/components/harness/studio.tsx`: the studio UI
 
 ## Deploy (Vercel)
 
-Create a Vercel project with **Root Directory** `apps/pi-jev-harness/`. `vercel.json` uses `bun install` / `bun run build`. The scripted path needs no env vars. Add a key to enable Live mode.
+Create a Vercel project with **Root Directory** `apps/pi-jev-harness/`. `vercel.json` uses `bun install` / `bun run build`. No env vars needed: OIDC is on by default, so Live mode works on the deployment.
 
 ## Attribution
 
