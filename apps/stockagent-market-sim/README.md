@@ -6,7 +6,7 @@ Pick a crowd of traders (conservative, aggressive, balanced, growth-oriented), d
 
 - **Always live in your browser:** the market engine. Seeded traders, a forum, order books and a call auction that matches the best bids against the best asks at the midpoint, price updates, wealth accounting and the with/without comparison. Same inputs and seed always give the same numbers.
 - **Scripted by default:** the traders' decisions are rules plus seeded noise per character, and forum posts come from templates. Labelled SCRIPTED on the page. A full multi-day, many-agent LLM run is too slow and costly for one Vercel request.
-- **Optional live Claude run:** 6 traders for 4 days of 2 sessions, with and without the news, one `/api/decide` call per session per branch (about 16 calls). Claude returns each trader's order and forum post as JSON; the engine clamps bad orders. Labelled LIVE CLAUDE. Needs `ANTHROPIC_API_KEY` on the server; without it the button is disabled and the scripted run stays.
+- **Optional live Claude run:** 6 traders for 4 days of 2 sessions, with and without the news, one `/api/decide` call per session per branch (about 16 calls). Claude returns each trader's order and forum post as JSON; the engine clamps bad orders. Labelled LIVE CLAUDE. Claude is called with the official Anthropic SDK through [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api), signed in with the deployment's [OIDC token](https://vercel.com/docs/ai-gateway/authentication-and-byok/oidc), so there is no API key. Without a token the button is disabled and the scripted run stays.
 - **Not here:** loans and bankruptcy, several stocks, quarterly reports, real market data, accounts, stored runs. Not investment advice.
 
 ## Run it
@@ -20,9 +20,8 @@ bun run build
 
 | Env | Purpose |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Turns on the live Claude run. Optional. |
-| `ANTHROPIC_WORKSPACE_ID` | Only for keys not scoped to one workspace. |
-| `ANTHROPIC_MODEL` | Defaults to `claude-sonnet-5-5`. |
+| `VERCEL_OIDC_TOKEN` | Set by Vercel on deployments. Locally: `vercel link`, then `vercel env pull` (the token lasts 12 hours). Optional. |
+| `ANTHROPIC_MODEL` | Defaults to `claude-sonnet-5-5`, sent to the gateway as `anthropic/claude-sonnet-5-5`. |
 
 ## Credit
 

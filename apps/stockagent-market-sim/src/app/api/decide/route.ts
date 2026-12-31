@@ -6,7 +6,7 @@ export const maxDuration = 60;
 
 /** One trading session for up to 8 traders: Claude returns each trader's order and forum post. */
 export async function POST(req: Request) {
-  if (!liveEnabled()) return Response.json({ error: "Live mode is off: no ANTHROPIC_API_KEY on the server." }, { status: 503 });
+  if (!liveEnabled()) return Response.json({ error: "Live mode is off: no AI Gateway token on the server." }, { status: 503 });
   // A live run is about 16 calls, so this allows roughly two runs per visitor per ten minutes.
   const gate = allow(`decide:${clientIp(req)}`, 36, 10 * 60_000);
   if (!gate.ok) return Response.json({ error: `Live runs are limited. Try again in ${Math.ceil(gate.retryInS / 60)} min.` }, { status: 429 });
