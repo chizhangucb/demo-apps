@@ -108,9 +108,9 @@ export function LivePanel({ available }: { available: boolean }) {
               <DiffView diff={imp.diff} />
               <p className="text-sm text-dim"><b className="text-ink">Memory entry:</b> {imp.memory.outcome}. {imp.memory.why}</p>
             </div>
-          ) : (
+          ) : phase === "improving" ? (
             <p className="text-sm text-dim">Proposing an edit and testing it...</p>
-          )}
+          ) : null}
         </div>
       )}
       {phase === "done" && before && imp && (
