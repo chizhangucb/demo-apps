@@ -59,7 +59,7 @@ export function EffortView({ recorded, live }: { recorded: EffortRecord; live: b
             <Button onClick={sweep} disabled={!live || running}>
               {running ? "Sweeping..." : "Run sweep live"}
             </Button>
-            <span className="text-[11px] text-muted-foreground">{live ? "Five calls, low to max. One sweep per minute." : "Live mode needs ANTHROPIC_API_KEY on the server."}</span>
+            <span className="text-[11px] text-muted-foreground">{live ? "Five calls, low to max. One sweep per minute." : "Live mode needs AI Gateway access on the server."}</span>
           </div>
         </div>
         <div className="max-w-md space-y-1.5">

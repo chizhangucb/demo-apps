@@ -12,7 +12,7 @@ bun run dev      # http://localhost:3000
 bun test         # permission gate, SSE encoder/reader, scripted runs
 ```
 
-No secrets needed. Without `ANTHROPIC_API_KEY` the header shows a **Scripted mode** badge and everything runs from `data/`. With a key (see `.env.example`), Claude writes the Writer's page body; it is still streamed as AG-UI events and tool calls stay simulated and gated.
+No secrets needed. Without AI Gateway access the header shows a **Scripted mode** badge and everything runs from `data/`. On Vercel, through AI Gateway with no API key (see `.env.example`), Claude writes the Writer's page body; it is still streamed as AG-UI events and tool calls stay simulated and gated.
 
 ## Try it
 

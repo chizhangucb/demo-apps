@@ -48,7 +48,7 @@ Every machine card has an **Edit policy** panel (mode, allow, deny, wake_policy,
 
 ## Optional live replies
 
-If `ANTHROPIC_API_KEY` is set (same env names as `apps/claude-agent-loops`, server-side only, see `.env.example`), a "Live replies" toggle appears and three reply texts (codex progress, claude repro reply, codex summary) are written by Claude via `POST /api/live`: at most 3 calls per run, small output budget, scripted text on any error. Envelopes, files and hashes stay scripted.
+On Vercel (AI Gateway with the deployment's OIDC token, no API key, see `.env.example`), a "Live replies" toggle appears and three reply texts (codex progress, claude repro reply, codex summary) are written by Claude via `POST /api/live`: at most 3 calls per run, small output budget, scripted text on any error. Envelopes, files and hashes stay scripted.
 
 ## Not included
 

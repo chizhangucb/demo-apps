@@ -60,7 +60,7 @@ export function AuditView({ initial, live }: { initial: string; live: boolean })
               {text.length.toLocaleString("en-US")} / {MAX_AUDIT_CHARS.toLocaleString("en-US")} characters
             </span>
             <div className="flex items-center gap-2">
-              {!live && <span className="text-[11px] text-muted-foreground">Needs ANTHROPIC_API_KEY on the server.</span>}
+              {!live && <span className="text-[11px] text-muted-foreground">Needs AI Gateway access on the server.</span>}
               <Button onClick={audit} disabled={!live || busy || !text.trim()}>
                 {busy ? "Auditing..." : "Audit with Claude"}
               </Button>

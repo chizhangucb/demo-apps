@@ -265,9 +265,9 @@ export function Studio({ liveAvailable, model }: { liveAvailable: boolean; model
       {!liveAvailable ? (
         <Alert>
           <TriangleAlert />
-          <AlertTitle>Scripted mode — no ANTHROPIC_API_KEY on the server</AlertTitle>
+          <AlertTitle>Scripted mode — no AI Gateway access on the server</AlertTitle>
           <AlertDescription>
-            Act steps replay canned fixtures; Evaluate is the real local rule verifier. Set ANTHROPIC_API_KEY to let
+            Act steps replay canned fixtures; Evaluate is the real local rule verifier. Deploy on Vercel to let
             Claude take each turn and judge free-form criteria.
           </AlertDescription>
         </Alert>

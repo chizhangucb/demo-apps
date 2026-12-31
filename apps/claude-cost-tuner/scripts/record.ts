@@ -1,4 +1,4 @@
-// Records one real live run and one effort sweep into src/data/fixtures. Needs ANTHROPIC_API_KEY.
+// Records one real live run and one effort sweep into src/data/fixtures. Needs VERCEL_OIDC_TOKEN (`vercel env pull`).
 // Run with: bun run record   (numbers are written exactly as the API returned them)
 import { writeFileSync } from "node:fs";
 import { EFFORT_QUESTION, SCRIPT } from "../src/data/scenario";
@@ -7,7 +7,7 @@ import type { EffortRecord, EffortRow, RunRecord, TurnRow } from "../src/lib/typ
 import { liveEnabled, modelFor, runEffort, runTurn, type TurnInput } from "../src/server/claude";
 
 if (!liveEnabled()) {
-  console.error("ANTHROPIC_API_KEY is not set; nothing recorded.");
+  console.error("VERCEL_OIDC_TOKEN is not set; nothing recorded.");
   process.exit(1);
 }
 const date = new Date().toISOString().slice(0, 10);

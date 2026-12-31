@@ -99,7 +99,7 @@ export type Env = Record<string, string | undefined>;
 export type Reviewer = (code: string, env: Env) => Promise<{ review: Review; model: string; ms: number }>;
 
 export function liveEnabled(env: Env): boolean {
-  return Boolean(env.ANTHROPIC_API_KEY?.trim());
+  return Boolean(env.VERCEL || env.VERCEL_OIDC_TOKEN?.trim());
 }
 
 /** The whole /api/review flow, kept free of Next and the SDK so it can be unit tested. */
@@ -109,7 +109,7 @@ export async function handleReview(body: unknown, env: Env, reviewer: Reviewer):
   if (!liveEnabled(env)) {
     return {
       status: 200,
-      data: { mode: "sample", review: sampleReview(v.value.moment), reason: "Live review is off on this deploy (no ANTHROPIC_API_KEY on the server)." },
+      data: { mode: "sample", review: sampleReview(v.value.moment), reason: "Live review is off on this deploy (the server has no AI Gateway access)." },
     };
   }
   try {

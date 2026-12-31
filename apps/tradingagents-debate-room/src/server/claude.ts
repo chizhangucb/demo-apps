@@ -1,35 +1,35 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { MEMO_SCHEMA, ORDER, parseMemo, systemFor, userFor } from "@/lib/desk";
 import type { Snapshot, Turn } from "@/lib/types";
+
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+const GATEWAY_URL = "https://ai-gateway.vercel.sh";
+const gatewayModel = (model: string) => (model.includes("/") ? model : `anthropic/${model}`);
 
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 const TIMEOUT_MS = 45_000;
 
 export function liveEnabled(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+  // On Vercel the token comes with each request; locally `vercel env pull` puts it in the env.
+  return Boolean(process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN?.trim());
 }
 
 export function modelName(): string {
   return process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 }
 
-function client() {
-  // Keys not scoped to one workspace need anthropic-workspace-id on every request.
-  const workspaceId = process.env.ANTHROPIC_WORKSPACE_ID?.trim();
-  return new Anthropic({
-    timeout: TIMEOUT_MS,
-    maxRetries: 1,
-    ...(workspaceId ? { defaultHeaders: { "anthropic-workspace-id": workspaceId } } : {}),
-  });
+async function client() {
+  return new Anthropic({ baseURL: GATEWAY_URL, apiKey: await getVercelOidcToken(), authToken: null, timeout: TIMEOUT_MS, maxRetries: 1 });
 }
 
 /** One desk turn. `turns` is the transcript so far; its length picks the seat. */
 export async function runTurn(snap: Snapshot, turns: Turn[]): Promise<Turn> {
   const role = ORDER[turns.length];
   const isPm = role === "pm";
-  const res = await client().beta.messages.create({
-    model: modelName(),
+  const res = await (await client()).beta.messages.create({
+    model: gatewayModel(modelName()),
     max_tokens: isPm ? 900 : 400,
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",

@@ -15,7 +15,8 @@ const TTL_MS = 10 * 60_000;
 const lastStart = new Map<string, number>();
 
 function key(): Buffer {
-  const base = process.env.RUN_TICKET_SECRET || process.env.ANTHROPIC_API_KEY || "local-dev-only";
+  if (process.env.VERCEL && !process.env.RUN_TICKET_SECRET) throw new Error("RUN_TICKET_SECRET is not set.");
+  const base = process.env.RUN_TICKET_SECRET || "local-dev-only";
   return createHash("sha256").update(`tradingagents-debate-room:ticket:${base}`).digest();
 }
 

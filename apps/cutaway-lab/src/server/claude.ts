@@ -1,6 +1,11 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { MODEL_SPEC_SCHEMA, validateSpec, type ModelSpec } from "@/lib/modelspec";
+
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+const GATEWAY_URL = "https://ai-gateway.vercel.sh";
+const gatewayModel = (model: string) => (model.includes("/") ? model : `anthropic/${model}`);
 
 export const MODEL = process.env.ANTHROPIC_MODEL?.trim() || "claude-sonnet-5-5";
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
@@ -9,17 +14,12 @@ const EFFORT = (process.env.ANTHROPIC_EFFORT?.trim() || "low") as Effort;
 export const TIMEOUT_MS = 50_000;
 
 export function liveAvailable(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+  // On Vercel the token comes with each request; locally `vercel env pull` puts it in the env.
+  return Boolean(process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN?.trim());
 }
 
-function client() {
-  // Multi-workspace / identity-linked keys need anthropic-workspace-id on every request.
-  const workspaceId = process.env.ANTHROPIC_WORKSPACE_ID?.trim();
-  return new Anthropic({
-    timeout: TIMEOUT_MS,
-    maxRetries: 0,
-    ...(workspaceId ? { defaultHeaders: { "anthropic-workspace-id": workspaceId } } : {}),
-  });
+async function client() {
+  return new Anthropic({ baseURL: GATEWAY_URL, apiKey: await getVercelOidcToken(), authToken: null, timeout: TIMEOUT_MS, maxRetries: 0 });
 }
 
 // A condensed brief of the cutaway skill (upstream SKILL.md and docs/, MIT): rebuild from primitives, never import the
@@ -61,8 +61,8 @@ export async function generateSpec(image: { data: string; mediaType: "image/jpeg
   const t0 = Date.now();
   let res;
   try {
-    res = await client().beta.messages.create({
-      model: MODEL,
+    res = await (await client()).beta.messages.create({
+      model: gatewayModel(MODEL),
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
@@ -80,11 +80,10 @@ export async function generateSpec(image: { data: string; mediaType: "image/jpeg
     });
   } catch (err) {
     if (err instanceof Anthropic.APIConnectionTimeoutError) throw new LiveError(`Claude did not answer within ${TIMEOUT_MS / 1000} s.`, 504);
-    if (err instanceof Anthropic.AuthenticationError) throw new LiveError("The server's Anthropic key was rejected.", 502);
+    if (err instanceof Anthropic.AuthenticationError) throw new LiveError("AI Gateway refused the server's token.", 502);
     if (err instanceof Anthropic.RateLimitError) throw new LiveError("Claude is rate limited right now. Try again later.", 429);
     if (err instanceof Anthropic.APIError) {
-      const hint = /workspace/i.test(err.message) ? " Set ANTHROPIC_WORKSPACE_ID or use a workspace-scoped key." : "";
-      throw new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}${hint}`.trim(), 502);
+      throw new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}`.trim(), 502);
     }
     throw new LiveError(err instanceof Error ? err.message : String(err), 502);
   }
@@ -99,5 +98,5 @@ export async function generateSpec(image: { data: string; mediaType: "image/jpeg
   }
   const v = validateSpec(raw);
   if (!v.ok) throw new LiveError(`The model spec failed validation: ${v.errors.slice(0, 4).join("; ")}`, 502);
-  return { spec: v.spec, warnings: v.warnings, model: res.model, ms: Date.now() - t0 };
+  return { spec: v.spec, warnings: v.warnings, model: res.model.replace(/^anthropic\//, ""), ms: Date.now() - t0 };
 }

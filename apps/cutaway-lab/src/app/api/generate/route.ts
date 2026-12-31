@@ -12,7 +12,7 @@ type ImageType = (typeof TYPES)[number];
 /** Live: one reference image to Claude, a validated ModelSpec back. Any failure is a readable error, never a preset. */
 export async function POST(req: Request) {
   if (!liveAvailable()) {
-    return NextResponse.json({ error: "Live is unavailable: no ANTHROPIC_API_KEY is configured on this server." }, { status: 503 });
+    return NextResponse.json({ error: "Live is unavailable: this server has no AI Gateway access." }, { status: 503 });
   }
   let body: { image?: string; mediaType?: string };
   try {

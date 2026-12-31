@@ -8,7 +8,7 @@ export const maxDuration = 60;
 /** One live loop phase: `act` (Claude does a turn) or `judge` (Claude grades non-rule criteria). */
 export async function POST(req: Request) {
   if (!liveAvailable()) {
-    return NextResponse.json({ error: "Live mode needs ANTHROPIC_API_KEY on the server." }, { status: 503 });
+    return NextResponse.json({ error: "Live mode needs AI Gateway access on the server." }, { status: 503 });
   }
   const body = (await req.json()) as LiveActRequest | LiveJudgeRequest;
   try {
@@ -17,9 +17,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unknown phase" }, { status: 400 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    const hint = /workspace-id|not scoped to a workspace|identity-linked/i.test(msg)
-      ? " Set ANTHROPIC_WORKSPACE_ID or use a workspace-scoped key."
-      : "";
-    return NextResponse.json({ error: msg + hint }, { status: 502 });
+    return NextResponse.json({ error: msg }, { status: 502 });
   }
 }

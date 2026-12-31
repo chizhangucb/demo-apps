@@ -36,7 +36,7 @@ function missingRevenue(f: Fundamentals) {
 
 /**
  * Live run: SEC EDGAR + quote + Claude (assumptions, then prose) + dcf.py.
- * Any failure, or no ANTHROPIC_API_KEY, returns the bundled SAMPLE with the reason.
+ * Any failure, or no AI Gateway access, returns the bundled SAMPLE with the reason.
  */
 export async function research(rawTicker: string, origin: string): Promise<ResearchRun> {
   const ticker = rawTicker.trim().toUpperCase();
@@ -45,7 +45,7 @@ export async function research(rawTicker: string, origin: string): Promise<Resea
     return sampleRun(
       ticker === SAMPLE_TICKER
         ? null
-        : `Live runs need ANTHROPIC_API_KEY on the server. Showing the SAMPLE run (${SAMPLE_TICKER}, cached EDGAR) instead of ${ticker}.`,
+        : `Live runs need AI Gateway access on the server. Showing the SAMPLE run (${SAMPLE_TICKER}, cached EDGAR) instead of ${ticker}.`,
     );
   }
   try {

@@ -6,7 +6,7 @@ export const maxDuration = 300;
 const MAX_BODY = 600_000;
 
 export async function POST(req: Request) {
-  if (!liveEnabled()) return Response.json({ error: "Live mode is off: no ANTHROPIC_API_KEY on the server." }, { status: 503 });
+  if (!liveEnabled()) return Response.json({ error: "Live mode is off: the server has no AI Gateway access." }, { status: 503 });
   const raw = await req.text();
   if (raw.length > MAX_BODY) return Response.json({ error: "Request too large." }, { status: 413 });
   let body: Record<string, unknown>;

@@ -36,7 +36,7 @@ bun run test       # cost math, prompt builders, diagnosis, audit scanner, no-ke
 bun run lint
 bun run typecheck
 bun run build
-bun run record     # needs ANTHROPIC_API_KEY; writes real fixtures
+bun run record     # needs VERCEL_OIDC_TOKEN; writes real fixtures
 ```
 
 ## Environment
@@ -45,8 +45,7 @@ All variables are optional and stay on the server. Copy `.env.example` to `.env.
 
 | Variable | Purpose |
 |---|---|
-| `ANTHROPIC_API_KEY` | Turns on live mode (run, sweep, audit). Without it the app shows fixtures only. |
-| `ANTHROPIC_WORKSPACE_ID` | Only needed for keys that are not scoped to one workspace. Sent as `anthropic-workspace-id`. |
+| `VERCEL_OIDC_TOKEN` | Local only: `vercel link` then `vercel env pull` writes it (12 hours). On Vercel it comes with each request. |
 | `ANTHROPIC_MODEL` | Defaults to `claude-sonnet-5-5`. |
 
 Live-mode guardrails: the key is only used on the server. Each visitor gets one full run per minute, one sweep per minute and one audit per 30 seconds (counted in memory). `max_tokens` is capped at 4,000 per call, or 16,000 at `xhigh` and `max`, and each turn makes at most 6 API calls. The estimated cost is shown before a run starts.

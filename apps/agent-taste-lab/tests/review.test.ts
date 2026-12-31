@@ -38,20 +38,20 @@ describe("handleReview", () => {
     }
   });
   test("a blank key counts as no key", async () => {
-    const { data } = await handleReview({ code: ".a{}" }, { ANTHROPIC_API_KEY: "  " }, never);
+    const { data } = await handleReview({ code: ".a{}" }, { VERCEL_OIDC_TOKEN: "  " }, never);
     expect(data.mode).toBe("sample");
   });
   test("bad input is a 400 even with a key", async () => {
-    const { status } = await handleReview({ code: "x".repeat(MAX_INPUT_CHARS + 1) }, { ANTHROPIC_API_KEY: "k" }, never);
+    const { status } = await handleReview({ code: "x".repeat(MAX_INPUT_CHARS + 1) }, { VERCEL_OIDC_TOKEN: "k" }, never);
     expect(status).toBe(400);
   });
   test("with a key the reviewer runs and errors keep their status", async () => {
     const ok: Reviewer = async () => ({ review: { findings: [], tiers: [], decision: "Approve" }, model: "m", ms: 1 });
-    expect((await handleReview({ code: ".a{}" }, { ANTHROPIC_API_KEY: "k" }, ok)).data.mode).toBe("live");
+    expect((await handleReview({ code: ".a{}" }, { VERCEL_OIDC_TOKEN: "k" }, ok)).data.mode).toBe("live");
     const limited: Reviewer = async () => {
       throw Object.assign(new Error("rate limited"), { status: 429 });
     };
-    expect((await handleReview({ code: ".a{}" }, { ANTHROPIC_API_KEY: "k" }, limited)).status).toBe(429);
+    expect((await handleReview({ code: ".a{}" }, { VERCEL_OIDC_TOKEN: "k" }, limited)).status).toBe(429);
   });
 });
 

@@ -228,7 +228,7 @@ export function RunView({ recorded, live, estimateUsd }: { recorded: RunRecord; 
             {running ? "Running..." : "Run live"}
           </Button>
           <span className="text-[11px] text-muted-foreground">
-            {live ? `Estimated cost about ${fmtUsd(estimateUsd)} (more if the tool loops run long). One run per minute.` : "Live mode needs ANTHROPIC_API_KEY on the server."}
+            {live ? `Estimated cost about ${fmtUsd(estimateUsd)} (more if the tool loops run long). One run per minute.` : "Live mode needs AI Gateway access on the server."}
           </span>
         </div>
       </div>
