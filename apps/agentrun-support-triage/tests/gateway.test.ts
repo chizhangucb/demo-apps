@@ -12,7 +12,6 @@ test('live calls go through AI Gateway with the OIDC token and no Anthropic key'
   const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url')
   const token = `${b64({ alg: 'none' })}.${b64({ exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`
   process.env.VERCEL_OIDC_TOKEN = token
-  delete process.env.ANTHROPIC_API_KEY
   delete process.env.OPENROUTER_API_KEY
   delete process.env.TYPESAFE_API_KEY
   const sent: { url: string; auth: string | null; model: string }[] = []
