@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-paper: #f6f1e7;
+  --color-sheet: #fffdf8;
+  --color-ink: #1d1b18;
+  --color-rule: #d9d0bd;
+  --color-pencil: #c8372d;
+  --color-green: #2f7a4d;
+  --color-dim: #6f675a;
+  --color-add: #e3f2e1;
+  --color-del: #fbe3df;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(120, 100, 60, 0.07) 27px 28px);
+}
+
+.num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.scrawl {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
