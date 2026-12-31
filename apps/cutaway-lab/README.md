@@ -25,8 +25,7 @@ All optional, server side only. See `.env.example`.
 
 | Name | Use |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Enables Live. Without it Live is visibly unavailable and the presets carry the page. |
-| `ANTHROPIC_WORKSPACE_ID` | Sent as `anthropic-workspace-id` for multi-workspace keys. |
+| `VERCEL_OIDC_TOKEN` | Local only: `vercel link` then `vercel env pull` writes it (12 hours). On Vercel it comes with each request. |
 | `ANTHROPIC_MODEL` | Default `claude-sonnet-5-5`. |
 | `ANTHROPIC_EFFORT` | Default `low`. |
 

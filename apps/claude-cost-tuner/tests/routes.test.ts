@@ -6,13 +6,14 @@ import { POST as runTurn } from "@/app/api/run-turn/route";
 import { allow } from "@/lib/rate-limit";
 import { liveEnabled, modelFor } from "@/server/claude";
 
-delete process.env.ANTHROPIC_API_KEY;
+delete process.env.VERCEL;
+delete process.env.VERCEL_OIDC_TOKEN;
 const post = (body: unknown) => new Request("http://x/api", { method: "POST", body: JSON.stringify(body) });
 
 describe("no-key paths", () => {
   test("status logic reports live off and the default model", () => {
     expect(liveEnabled()).toBe(false);
-    expect(liveEnabled({ ANTHROPIC_API_KEY: "  " })).toBe(false);
+    expect(liveEnabled({ VERCEL_OIDC_TOKEN: "  " })).toBe(false);
     expect(modelFor({})).toBe("claude-sonnet-5-5");
   });
   test("every live route answers 503 without a key", async () => {

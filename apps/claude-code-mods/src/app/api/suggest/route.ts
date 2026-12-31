@@ -8,7 +8,7 @@ export const maxDuration = 60;
 /** Live path: Claude drafts a mod for an intent. The draft still runs only in the browser's sandboxed harness. */
 export async function POST(req: Request) {
   if (!liveAvailable()) {
-    return NextResponse.json({ error: "Live suggestions need ANTHROPIC_API_KEY on the server." }, { status: 503 });
+    return NextResponse.json({ error: "Live suggestions need AI Gateway access on the server." }, { status: 503 });
   }
   let body: SuggestRequest;
   try {
@@ -23,9 +23,6 @@ export async function POST(req: Request) {
     return NextResponse.json(await suggestMod(body));
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    const hint = /workspace-id|not scoped to a workspace|identity-linked/i.test(msg)
-      ? " Set ANTHROPIC_WORKSPACE_ID or use a workspace-scoped key."
-      : "";
-    return NextResponse.json({ error: msg + hint }, { status: 502 });
+    return NextResponse.json({ error: msg }, { status: 502 });
   }
 }

@@ -39,7 +39,7 @@ Each pair carries the learn run, the extracted skill, and the related task as bo
 | Mode | Needs | Run | Extract |
 | --- | --- | --- | --- |
 | **Scripted** (default) | nothing | Replays fixture events | Replays the fixture skill with a trace computed from the real run stats |
-| **Live** | `ANTHROPIC_API_KEY` | Claude plans the run in a simulated sandbox via `POST /api/loop` (`phase: "run"`), with the skill injected for warm runs | Claude distils the skill from the live transcript (`phase: "extract"`) |
+| **Live** | Vercel AI Gateway (OIDC, no API key) | Claude plans the run in a simulated sandbox via `POST /api/loop` (`phase: "run"`), with the skill injected for warm runs | Claude distils the skill from the live transcript (`phase: "extract"`) |
 
 Without a key the page shows a degraded-mode banner and the Live toggle is disabled. In Live mode the cold column of
 the scoreboard fills only once you **Run cold**.
@@ -48,15 +48,14 @@ the scoreboard fills only once you **Run cold**.
 
 All optional, read server-side only:
 
-- `ANTHROPIC_API_KEY` — enables Live mode.
-- `ANTHROPIC_WORKSPACE_ID` — only for keys not scoped to a single workspace.
+- No API key: live goes through Vercel AI Gateway with the deployment's OIDC token. Locally, `vercel env pull` writes `VERCEL_OIDC_TOKEN`.
 - `ANTHROPIC_MODEL` — default `claude-opus-5-5`.
 - `ANTHROPIC_EFFORT` — default `low`.
 
 ## Deploy (Vercel)
 
 Create a Vercel project with **Root Directory** `apps/hermes-skill-loop/`. `vercel.json` sets Bun install/build.
-The scripted path needs no env vars; add `ANTHROPIC_API_KEY` to enable Live.
+The scripted path needs no env vars; Live works on Vercel with no key.
 
 ## Layout
 

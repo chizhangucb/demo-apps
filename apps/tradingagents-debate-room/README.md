@@ -16,7 +16,7 @@ Open http://localhost:3000. Checks: `bun run test`, `bun run lint`, `bun run typ
 
 ## Live vs scripted
 
-| Piece | Scripted (default, no secrets) | Live (needs `ANTHROPIC_API_KEY`) |
+| Piece | Scripted (default, no secrets) | Live (Vercel AI Gateway (OIDC, no API key)) |
 | --- | --- | --- |
 | Market data | 5 fixed samples (NVDA, AAPL, TSLA, KO, SPY): real daily closes from Yahoo's chart endpoint, indicators computed by `scripts/build-sample.ts`, labelled with the as-of date | Same samples. There are no live prices |
 | Debate | A canned debate built by fixed rules from the sample numbers (`src/lib/scripted.ts`), replayed turn by turn | Each seat is one Claude call (`claude-sonnet-5-5`, override with `ANTHROPIC_MODEL`) that sees only the sample and the transcript |
@@ -28,7 +28,7 @@ A live run is authorized by an HMAC signed ticket (`POST /api/start`, 10 minutes
 
 ## Env
 
-`ANTHROPIC_API_KEY`, `ANTHROPIC_WORKSPACE_ID` (same as the other demos), optional `ANTHROPIC_MODEL`, `RUN_TICKET_SECRET`. See `.env.example`.
+No API key. `VERCEL_OIDC_TOKEN` (local only), optional `ANTHROPIC_MODEL`, and `RUN_TICKET_SECRET` (required on Vercel). See `.env.example`.
 
 ## Refresh the samples
 

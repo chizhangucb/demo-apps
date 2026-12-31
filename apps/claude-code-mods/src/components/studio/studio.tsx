@@ -199,7 +199,7 @@ export function Studio() {
       {status && !status.live && (
         <Alert>
           <TriangleAlert />
-          <AlertTitle>Scripted mode — no ANTHROPIC_API_KEY on the server</AlertTitle>
+          <AlertTitle>Scripted mode — no AI Gateway access on the server</AlertTitle>
           <AlertDescription>
             Everything you see runs locally: your mod executes in a sandboxed Web Worker against seeded events, and Claude Code&apos;s own
             behavior is simulated. Only the optional &ldquo;Suggest a mod with Claude&rdquo; button is off.
@@ -295,7 +295,7 @@ export function Studio() {
                 {suggestNote ??
                   (status?.live
                     ? "Claude drafts a register(on) module for the selected event; it still runs only in the local sandbox."
-                    : "Set ANTHROPIC_API_KEY on the server to enable. The playground works fully without it.")}
+                    : "Needs AI Gateway access on the server. The playground works fully without it.")}
               </p>
             </div>
           </CardContent>

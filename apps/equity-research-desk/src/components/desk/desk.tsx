@@ -68,7 +68,7 @@ export function Desk({ initial, liveEnabled }: { initial: ResearchRun; liveEnabl
         >
           {sample ? "SAMPLE (cached EDGAR)" : "LIVE"}
         </span>
-        {!liveEnabled && <span className="text-[10px] text-muted-foreground">No API key on server: runs load the SAMPLE.</span>}
+        {!liveEnabled && <span className="text-[10px] text-muted-foreground">No AI Gateway access on server: runs load the SAMPLE.</span>}
         <span className="ml-auto border border-down/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-down">Not investment advice</span>
       </header>
 

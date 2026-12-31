@@ -1,5 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import type {
   LiveActRequest,
   LiveActResponse,
@@ -7,23 +8,26 @@ import type {
   LiveJudgeResponse,
 } from "@/lib/types";
 
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+const GATEWAY_URL = "https://ai-gateway.vercel.sh";
+const gatewayModel = (model: string) => (model.includes("/") ? model : `anthropic/${model}`);
+
 export const MODEL = process.env.ANTHROPIC_MODEL?.trim() || "claude-opus-5-5";
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 const EFFORT = (process.env.ANTHROPIC_EFFORT?.trim() || "low") as Effort;
 
 export function liveAvailable(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+  // On Vercel the token comes with each request; locally `vercel env pull` puts it in the env.
+  return Boolean(process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN?.trim());
 }
 
-function client() {
-  // Multi-workspace / identity-linked keys need anthropic-workspace-id on every request.
-  const workspaceId = process.env.ANTHROPIC_WORKSPACE_ID?.trim();
-  return new Anthropic(workspaceId ? { defaultHeaders: { "anthropic-workspace-id": workspaceId } } : undefined);
+async function client() {
+  return new Anthropic({ baseURL: GATEWAY_URL, apiKey: await getVercelOidcToken(), authToken: null });
 }
 
 async function json<T>(system: string, user: string, schema: Record<string, unknown>) {
-  const res = await client().beta.messages.create({
-    model: MODEL,
+  const res = await (await client()).beta.messages.create({
+    model: gatewayModel(MODEL),
     max_tokens: 4000,
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",

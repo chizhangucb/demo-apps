@@ -58,7 +58,7 @@ function LiveReply({ t, runId, live }: { t: TurnResult; runId: string; live: { l
             <Sparkles /> Live reply ({(live.maxCalls - used).toString()} left this run)
           </Button>
         ) : (
-          <span className="text-[11px] text-muted-foreground">Live reply needs ANTHROPIC_API_KEY on the server</span>
+          <span className="text-[11px] text-muted-foreground">Live reply needs AI Gateway access on the server</span>
         )}
       </div>
       <div className="text-muted-foreground">

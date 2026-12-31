@@ -27,7 +27,8 @@ interface Ticket {
 }
 
 function ticketKey(): Buffer {
-  const base = process.env.RUN_TICKET_SECRET || process.env.ANTHROPIC_API_KEY || "local-dev-only";
+  if (process.env.VERCEL && !process.env.RUN_TICKET_SECRET) throw new Error("RUN_TICKET_SECRET is not set.");
+  const base = process.env.RUN_TICKET_SECRET || "local-dev-only";
   return createHash("sha256").update(`claude-cost-tuner:ticket:${base}`).digest();
 }
 

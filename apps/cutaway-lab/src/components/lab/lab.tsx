@@ -273,7 +273,7 @@ export function Lab() {
             {info.checked && !info.live && (
               <div className="mt-3 flex gap-2 rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-[12.5px] leading-snug text-amber-900">
                 <CircleAlert className="mt-0.5 size-4 shrink-0" />
-                <span>Live is unavailable on this deployment: no Anthropic key is configured on the server. The official presets above keep working; nothing here is a Live result.</span>
+                <span>Live is unavailable on this deployment: the server has no AI Gateway access. The official presets above keep working; nothing here is a Live result.</span>
               </div>
             )}
             <p className="mt-3 text-[12.5px] leading-snug text-neutral-600">

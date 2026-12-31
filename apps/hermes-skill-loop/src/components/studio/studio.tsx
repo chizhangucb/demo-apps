@@ -283,10 +283,10 @@ export function Studio({ liveAvailable, model }: { liveAvailable: boolean; model
       {!liveAvailable ? (
         <Alert className="mt-4 border-amber-500/40 bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
           <TriangleAlert />
-          <AlertTitle>Scripted mode — no API key on the server</AlertTitle>
+          <AlertTitle>Scripted mode — no AI Gateway access on the server</AlertTitle>
           <AlertDescription className="text-amber-800 dark:text-amber-300">
             Runs, extracted skills and observations replay from <code>data/tasks.ts</code>. Set{" "}
-            <code>ANTHROPIC_API_KEY</code> to enable Live mode, where Claude runs each task in a simulated sandbox and
+            up AI Gateway access to enable Live mode, where Claude runs each task in a simulated sandbox and
             distils the skill itself. Tools are never really executed.
           </AlertDescription>
         </Alert>

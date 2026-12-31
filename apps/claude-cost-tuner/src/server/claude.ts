@@ -1,5 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { runTool, SCRIPT } from "@/data/scenario";
@@ -7,6 +8,10 @@ import { addMeters, costUsd, metersFromUsage, ZERO, type Meters } from "@/lib/co
 import { explainApiDiagnostics, localDiff, snapshot, type PrefixSnapshot } from "@/lib/diagnose";
 import { buildTunedSystem, buildTurn, maxTokensFor, type Effort, type Side } from "@/lib/prompts";
 import type { EffortRow, TurnRow } from "@/lib/types";
+
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+const GATEWAY_URL = "https://ai-gateway.vercel.sh";
+const gatewayModel = (model: string) => (model.includes("/") ? model : `anthropic/${model}`);
 
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 const DIAG_BETA = "cache-diagnosis-2026-04-07";
@@ -18,28 +23,22 @@ type Msg = Anthropic.Beta.BetaMessageParam;
 
 export interface Env {
   [key: string]: string | undefined;
-  ANTHROPIC_API_KEY?: string;
-  ANTHROPIC_WORKSPACE_ID?: string;
+  VERCEL?: string;
+  VERCEL_OIDC_TOKEN?: string;
   ANTHROPIC_MODEL?: string;
 }
 
 export function liveEnabled(env: Env = process.env): boolean {
-  return Boolean(env.ANTHROPIC_API_KEY?.trim());
+  // On Vercel the token comes with each request; locally `vercel env pull` puts it in the env.
+  return Boolean(env.VERCEL || env.VERCEL_OIDC_TOKEN?.trim());
 }
 
 export function modelFor(env: Env = process.env): string {
   return env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 }
 
-function client(env: Env): Anthropic {
-  // Keys not scoped to one workspace need anthropic-workspace-id on every request.
-  const workspaceId = env.ANTHROPIC_WORKSPACE_ID?.trim();
-  return new Anthropic({
-    apiKey: env.ANTHROPIC_API_KEY,
-    timeout: 240_000,
-    maxRetries: 1,
-    ...(workspaceId ? { defaultHeaders: { "anthropic-workspace-id": workspaceId } } : {}),
-  });
+async function client(): Promise<Anthropic> {
+  return new Anthropic({ baseURL: GATEWAY_URL, apiKey: await getVercelOidcToken(), authToken: null, timeout: 240_000, maxRetries: 1 });
 }
 
 export class LiveError extends Error {
@@ -54,11 +53,10 @@ export class LiveError extends Error {
 function toLiveError(err: unknown): LiveError {
   if (err instanceof LiveError) return err;
   if (err instanceof Anthropic.APIConnectionTimeoutError) return new LiveError("Claude did not answer in time.", 504);
-  if (err instanceof Anthropic.AuthenticationError) return new LiveError("The server's Anthropic key was rejected.", 502);
+  if (err instanceof Anthropic.AuthenticationError) return new LiveError("AI Gateway refused the server's token.", 502);
   if (err instanceof Anthropic.RateLimitError) return new LiveError("Claude is rate limited right now. Try again later.", 429);
   if (err instanceof Anthropic.APIError) {
-    const hint = /workspace/i.test(err.message) ? " Set ANTHROPIC_WORKSPACE_ID or use a workspace-scoped key." : "";
-    return new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}${hint}`.trim(), 502);
+    return new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}`.trim(), 502);
   }
   return new LiveError(err instanceof Error ? err.message : String(err), 502);
 }
@@ -101,7 +99,7 @@ export async function runTurn(input: TurnInput, env: Env = process.env): Promise
   const userText = SCRIPT[input.turn];
   if (userText === undefined) throw new LiveError("No such turn.", 400);
   const model = modelFor(env);
-  const c = client(env);
+  const c = await client();
   const messages: Msg[] = [...input.messages];
   let prevId = input.previousMessageId;
   let prevPrefix = input.previousPrefix;
@@ -131,7 +129,7 @@ export async function runTurn(input: TurnInput, env: Env = process.env): Promise
     const local = localDiff(prevPrefix, snap);
 
     const params: Anthropic.Beta.MessageCreateParamsNonStreaming = {
-      model,
+      model: gatewayModel(model),
       max_tokens: built.maxTokens,
       system: built.system,
       tools: built.tools,
@@ -216,11 +214,11 @@ export async function runTurn(input: TurnInput, env: Env = process.env): Promise
 
 /** One effort level of the sweep: the tuned system prompt, no tools, one question. */
 export async function runEffort(effort: Effort, question: string, env: Env = process.env): Promise<EffortRow> {
-  const c = client(env);
+  const c = await client();
   const t0 = Date.now();
   try {
     const res = await c.messages.create({
-      model: modelFor(env),
+      model: gatewayModel(modelFor(env)),
       max_tokens: maxTokensFor(effort),
       system: buildTunedSystem(),
       cache_control: { type: "ephemeral" },
@@ -280,11 +278,11 @@ const AUDIT_SCHEMA = {
 
 /** "Audit with Claude": the vendored prompt-audit.md is the system prompt. */
 export async function runAudit(prompt: string, env: Env = process.env): Promise<AuditResult & { ms: number; costUsd: number }> {
-  const c = client(env);
+  const c = await client();
   const t0 = Date.now();
   try {
     const res = await c.messages.create({
-      model: modelFor(env),
+      model: gatewayModel(modelFor(env)),
       max_tokens: AUDIT_MAX_TOKENS,
       system: auditSystem(),
       cache_control: { type: "ephemeral" },

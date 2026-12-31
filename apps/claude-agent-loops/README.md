@@ -38,7 +38,7 @@ Every task replays under all four loop types, so you can compare how each loop d
 | Mode | Needs | Act | Evaluate |
 | --- | --- | --- | --- |
 | **Scripted** (default) | nothing | Replays the task fixture | Local rule verifier (`src/lib/verify.ts`) checks the real output |
-| **Live** | `ANTHROPIC_API_KEY` | Claude takes each turn via `POST /api/step` (`phase: "act"`), given goal, criteria, previous output and verifier feedback | Local rules first; criteria the rules can't parse go to Claude as a judge (`phase: "judge"`) |
+| **Live** | Vercel AI Gateway (OIDC, no API key) | Claude takes each turn via `POST /api/step` (`phase: "act"`), given goal, criteria, previous output and verifier feedback | Local rules first; criteria the rules can't parse go to Claude as a judge (`phase: "judge"`) |
 
 The verifier understands `Contains "x"` / `Mentions "x"`, `No "x"` and `Headline at most N words`. Any other
 line shows as *unchecked* in scripted mode and is judged by Claude in live mode. In live mode the
@@ -48,8 +48,7 @@ Without a key the page shows a degraded-mode banner and the Live toggle is disab
 
 ## Env (`.env.example`)
 
-- `ANTHROPIC_API_KEY` — optional; enables Live mode (server-side only).
-- `ANTHROPIC_WORKSPACE_ID` — only for keys not scoped to one workspace.
+- No API key: live goes through Vercel AI Gateway with the deployment's OIDC token. Locally, `vercel env pull` writes `VERCEL_OIDC_TOKEN`.
 - `ANTHROPIC_MODEL` — default `claude-opus-5-5`. `ANTHROPIC_EFFORT` — default `low`.
 
 Live requests enable server-side refusal fallbacks (`fallbacks: "default"`).
@@ -61,4 +60,4 @@ This is a simulated local harness. It does not integrate with Claude Code's `/go
 ## Deploy (Vercel)
 
 Root Directory `apps/claude-agent-loops/`; `vercel.json` sets `bun install` / `bun run build`. No env vars are
-required: scripted mode works as is. Add `ANTHROPIC_API_KEY` to enable Live.
+required: scripted mode works as is. Live works on Vercel with no key.

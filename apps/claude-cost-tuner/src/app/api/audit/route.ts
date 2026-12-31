@@ -5,7 +5,7 @@ import { liveEnabled, LiveError, runAudit } from "@/server/claude";
 export const maxDuration = 120;
 
 export async function POST(req: Request) {
-  if (!liveEnabled()) return Response.json({ error: "Live mode is off: no ANTHROPIC_API_KEY on the server." }, { status: 503 });
+  if (!liveEnabled()) return Response.json({ error: "Live mode is off: the server has no AI Gateway access." }, { status: 503 });
   const body = (await req.json().catch(() => ({}))) as { prompt?: unknown };
   const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
   if (!prompt) return Response.json({ error: "Paste a prompt first." }, { status: 400 });

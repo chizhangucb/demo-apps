@@ -25,7 +25,7 @@ Checks: `bun test`, `bun run lint`, `bun run typecheck`, `bun run build`.
 
 ## What is real, what is simulated
 
-| Piece | SAMPLE (default, zero secrets) | LIVE (needs `ANTHROPIC_API_KEY`) |
+| Piece | SAMPLE (default, zero secrets) | LIVE (Vercel AI Gateway (OIDC, no API key)) |
 | --- | --- | --- |
 | Financials | Cached excerpt of SEC EDGAR companyfacts for SMCI, retrieved 2026-10-19 (`data/sample/`) | SEC EDGAR companyfacts + submissions, fetched now (8 s timeout, 6 h cache) |
 | Price | Cached Yahoo Finance chart quote | Yahoo Finance chart endpoint (5 s timeout) |
@@ -52,7 +52,7 @@ Not built (out of scope in the PLAN): HK and A-share listings, PDF export, the 2
 
 ## Env
 
-None required. See `.env.example`: `ANTHROPIC_API_KEY`, `ANTHROPIC_WORKSPACE_ID`, `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`), `ANTHROPIC_EFFORT` (default `low`). All server side only. Vercel Root Directory: `apps/equity-research-desk`.
+None required. See `.env.example`: `VERCEL_OIDC_TOKEN` (local only), `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`), `ANTHROPIC_EFFORT` (default `low`). All server side only. Vercel Root Directory: `apps/equity-research-desk`.
 
 ## Attribution
 

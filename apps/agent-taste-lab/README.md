@@ -28,8 +28,7 @@ See `.env.example`.
 
 | Var | Purpose |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Turns on live review. Without it the panel shows a sample. |
-| `ANTHROPIC_WORKSPACE_ID` | Only for keys not scoped to one workspace; sent as `anthropic-workspace-id`. |
+| `VERCEL_OIDC_TOKEN` | Local only: `vercel link` then `vercel env pull` writes it (12 hours). On Vercel it comes with each request. |
 | `ANTHROPIC_MODEL` | Defaults to `claude-sonnet-5-5`. |
 
 Input is capped at 6,000 characters and output at 4,000 tokens. Vercel Root Directory: `apps/agent-taste-lab`.

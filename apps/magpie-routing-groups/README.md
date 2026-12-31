@@ -48,7 +48,7 @@ bun run lint && bun run typecheck
 
 ## Optional live reply
 
-If `ANTHROPIC_API_KEY` is set (same env names as `apps/claude-agent-loops`, server-side only, see `.env.example`), the selected turn gets a **Live reply** button that asks Claude for a two sentence reply as the routed model: at most 3 calls per run, 600 max tokens, scripted reply on any error. Routing stays scripted.
+On Vercel (AI Gateway with the deployment's OIDC token, no API key, see `.env.example`), the selected turn gets a **Live reply** button that asks Claude for a two sentence reply as the routed model: at most 3 calls per run, 600 max tokens, scripted reply on any error. Routing stays scripted.
 
 ## How this differs from harness-router
 

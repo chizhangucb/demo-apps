@@ -6,7 +6,7 @@ import { liveEnabled, LiveError, runEffort } from "@/server/claude";
 export const maxDuration = 300;
 
 export async function POST(req: Request) {
-  if (!liveEnabled()) return Response.json({ error: "Live mode is off: no ANTHROPIC_API_KEY on the server." }, { status: 503 });
+  if (!liveEnabled()) return Response.json({ error: "Live mode is off: the server has no AI Gateway access." }, { status: 503 });
   const body = (await req.json().catch(() => ({}))) as { effort?: string };
   const effort = body.effort as Effort;
   if (!EFFORTS.includes(effort)) return Response.json({ error: "Unknown effort level." }, { status: 400 });

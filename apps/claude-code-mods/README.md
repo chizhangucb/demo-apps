@@ -64,16 +64,16 @@ The outcome card shows `fixture expects … ✓` while a starter is unedited.
 | Mode | Needs | What it adds |
 | --- | --- | --- |
 | Scripted (default) | nothing | Everything above — the default Vercel demo needs no secrets |
-| Live | `ANTHROPIC_API_KEY` on the server | **Suggest a mod with Claude**: `/api/suggest` asks Claude to draft a `register(on)` module for your intent and the selected event. The draft lands in the editor and still runs only in the local sandbox. |
+| Live | Vercel AI Gateway (OIDC, no API key) | **Suggest a mod with Claude**: `/api/suggest` asks Claude to draft a `register(on)` module for your intent and the selected event. The draft lands in the editor and still runs only in the local sandbox. |
 
 Without a key the page shows a "Scripted mode" banner and the Suggest button is disabled. See `.env.example` for
-`ANTHROPIC_API_KEY`, `ANTHROPIC_WORKSPACE_ID` (for keys not scoped to one workspace), `ANTHROPIC_MODEL` and
+No API key: live goes through Vercel AI Gateway with the deployment's OIDC token. `ANTHROPIC_MODEL` and
 `ANTHROPIC_EFFORT`. Keys are read server-side only.
 
 ## Deploy (Vercel)
 
 Import the repo with **Root Directory** `apps/claude-code-mods/`. `vercel.json` sets `bun install` / `bun run build`.
-Add `ANTHROPIC_API_KEY` only if you want the live Suggest button.
+The live Suggest button works on Vercel with no key.
 
 ## Credits
 
