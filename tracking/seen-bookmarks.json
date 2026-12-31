@@ -2,6 +2,13 @@
   "proposed": [],
   "built": [
     {
+      "id": "2123233209295249766",
+      "title": "Antigravity Robotics Plugin (google-deepmind/robotics-antigravity-plugin, Apache-2.0, ~659 stars): agent skills for robot arms in MuJoCo and on real hardware; its cookie factory example sorts cookies off a moving belt with a YAM arm",
+      "url": "https://x.com/ZhutianYang_/status/2123233209295249766",
+      "slug": "cookie-sort-sim",
+      "date": "2026-12-31"
+    },
+    {
       "id": "2112744778953859500",
       "title": "SkillAdam (ruc-datalab/SkillAdam, MIT, Tencent, ~119 stars; arXiv 2609.08944): Adam-inspired agent skill self-evolution with an optimization memory and a volatility-driven edit budget",
       "url": "https://x.com/qingke_ai/status/2112744778953859500",
