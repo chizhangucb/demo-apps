@@ -1,19 +1,23 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+export const GATEWAY_URL = "https://ai-gateway.vercel.sh";
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 export const MAX_TRADERS = 8;
 export const MAX_TOKENS = 1400;
 
 export interface Env {
   [key: string]: string | undefined;
-  ANTHROPIC_API_KEY?: string;
-  ANTHROPIC_WORKSPACE_ID?: string;
+  VERCEL?: string;
+  VERCEL_OIDC_TOKEN?: string;
   ANTHROPIC_MODEL?: string;
 }
 
 export function liveEnabled(env: Env = process.env): boolean {
-  return Boolean(env.ANTHROPIC_API_KEY?.trim());
+  // On Vercel the token comes with each request; locally `vercel env pull` puts it in the env.
+  return Boolean(env.VERCEL || env.VERCEL_OIDC_TOKEN?.trim());
 }
 
 export function modelFor(env: Env = process.env): string {
@@ -96,17 +100,11 @@ export function parseDecisions(text: string, ids: number[]): Decision[] {
 }
 
 export async function decide(input: DecideInput, env: Env = process.env): Promise<{ decisions: Decision[]; model: string; usage: { input: number; output: number } }> {
-  const workspaceId = env.ANTHROPIC_WORKSPACE_ID?.trim();
-  const client = new Anthropic({
-    apiKey: env.ANTHROPIC_API_KEY,
-    timeout: 50_000,
-    maxRetries: 1,
-    ...(workspaceId ? { defaultHeaders: { "anthropic-workspace-id": workspaceId } } : {}),
-  });
   const model = modelFor(env);
   try {
+    const client = new Anthropic({ baseURL: GATEWAY_URL, apiKey: await getVercelOidcToken(), authToken: null, timeout: 50_000, maxRetries: 1 });
     const res = await client.messages.create({
-      model,
+      model: model.includes("/") ? model : `anthropic/${model}`,
       max_tokens: MAX_TOKENS,
       system: SYSTEM,
       messages: [{ role: "user", content: JSON.stringify(input) }],
@@ -116,11 +114,10 @@ export async function decide(input: DecideInput, env: Env = process.env): Promis
   } catch (err) {
     if (err instanceof LiveError) throw err;
     if (err instanceof Anthropic.APIConnectionTimeoutError) throw new LiveError("Claude did not answer in time.", 504);
-    if (err instanceof Anthropic.AuthenticationError) throw new LiveError("The server's Anthropic key was rejected.", 502);
+    if (err instanceof Anthropic.AuthenticationError) throw new LiveError("AI Gateway rejected the server's sign-in token.", 502);
     if (err instanceof Anthropic.RateLimitError) throw new LiveError("Claude is rate limited right now. Try again later.", 429);
     if (err instanceof Anthropic.APIError) {
-      const hint = /workspace/i.test(err.message) ? " Set ANTHROPIC_WORKSPACE_ID or use a workspace-scoped key." : "";
-      throw new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}${hint}`.trim(), 502);
+      throw new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}`.trim(), 502);
     }
     throw new LiveError(err instanceof Error ? err.message : String(err), 502);
   }

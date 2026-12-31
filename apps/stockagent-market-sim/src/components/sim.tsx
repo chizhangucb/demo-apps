@@ -288,7 +288,7 @@ export function Sim() {
               ))}
             </div>
           )}
-          {liveOn === false && <span className="text-xs text-dim">Live mode is off on this server (no key), so only the scripted run is available.</span>}
+          {liveOn === false && <span className="text-xs text-dim">Live mode is off on this server (no gateway token), so only the scripted run is available.</span>}
           {liveState === "error" && <span className="text-xs text-bear">{liveError} Showing the scripted run.</span>}
         </div>
       </section>
@@ -306,7 +306,7 @@ export function Sim() {
           . That repo has no license, so no code or images are copied: the engine, characters and numbers here are our own, and none of the paper&apos;s results are reproduced.
         </p>
         <p className="mt-2">
-          Scripted: the default run uses rules and seeded noise per character, forum posts come from templates, and the matching is a real call auction in your browser. Live Claude: only the short run above, 6 traders over 4 days. A toy market with made-up money, not investment advice. Idea found via{" "}
+          Scripted: the default run uses rules and seeded noise per character, forum posts come from templates, and the matching is a real call auction in your browser. Live Claude: only the short run above, 6 traders over 4 days, called through Vercel AI Gateway. A toy market with made-up money, not investment advice. Idea found via{" "}
           <a className="text-amber underline" href="https://x.com/_zheergen/status/2110323328044974147" target="_blank" rel="noreferrer">
             this post
           </a>
