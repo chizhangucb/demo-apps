@@ -29,7 +29,7 @@ Open the printed URL (default http://localhost:5173).
 2. **Describe a system** — the paste box has two offline paths:
    - an **arrow sketch** (`Browser (React) -> API -> Postgres: SQL`, one edge per line, optional `# Title`) is parsed into IR with component types inferred from names and an automatic layered layout;
    - plain prose is **keyword-matched** to the closest seed (canned match).
-3. **Generate / Refine (optional)** — with `ANTHROPIC_API_KEY` set, `/api/generate` asks Claude to emit IR through a forced tool call, then runs the same validator. Without a key the studio shows a sample-mode banner and the buttons stay disabled.
+3. **Generate / Refine (optional)** — with an AI Gateway sign-in (Vercel OIDC token, no Anthropic key), `/api/generate` asks Claude to emit IR through a forced tool call, then runs the same validator. Without it the studio shows a sample-mode banner and the buttons stay disabled.
 4. **IR panel** — the typed source sits beside the preview. Edits re-validate on every keystroke and re-render as soon as they are valid; diagnostics show the JSON path, message and code (`schema/additional-property`, `ir/unknown-ref`, …).
 5. **Preview** — the map is a standalone HTML document in a sandboxed iframe. **Open** pops it into a new tab; **HTML** downloads it. Inside the map: click a node to focus it with its neighbours and see inbound/outbound edges, step through guided views (buttons or ←/→), toggle trace motion and light/dark, scroll to zoom, drag to pan, and **Present** for fullscreen.
 
@@ -50,8 +50,7 @@ Copy `.env.example` to `.env`. All keys are read **server-side only**: by the Vi
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | no | Enables Generate / Refine. Without it, sample mode. |
-| `ANTHROPIC_WORKSPACE_ID` | no | Only for keys not scoped to a single workspace |
+| `VERCEL_OIDC_TOKEN` | no | Local only: `vercel link` then `vercel env pull` (12 hours). On Vercel it comes with each request. Enables Generate / Refine; without it, sample mode. |
 | `ANTHROPIC_MODEL` | no | Model override (default `claude-sonnet-5`) |
 
 ## Deploy (Vercel)

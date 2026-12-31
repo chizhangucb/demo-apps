@@ -6,6 +6,7 @@
 //   runNode   → scripted investigation, or a live Claude agent via Anthropic
 import 'server-only'
 import Anthropic from '@anthropic-ai/sdk'
+import { getVercelOidcToken } from '@vercel/oidc'
 import { runWorkflow, workflowSha256, type Workflow, type WorkflowDeps } from '@parcha/agentrun-dsl'
 import { createJevRunner } from '@parcha/agentrun-jev'
 import kbData from '../../data/kb.json'
@@ -63,7 +64,7 @@ function jevProvider(): StatusResponse['jev'] {
 
 export function getStatus(): StatusResponse {
   const jev = jevProvider()
-  const anthropic = Boolean(process.env.ANTHROPIC_API_KEY?.trim())
+  const anthropic = liveEnabled()
   return { jev, anthropic, agentModel: anthropic ? AGENT_MODEL : null, live: Boolean(jev || anthropic) }
 }
 
@@ -154,9 +155,20 @@ function liveJudge(): NonNullable<WorkflowDeps['runJudge']> | null {
   return null
 }
 
-function anthropicClient(): Anthropic {
-  const workspaceId = process.env.ANTHROPIC_WORKSPACE_ID?.trim()
-  return new Anthropic(workspaceId ? { defaultHeaders: { 'anthropic-workspace-id': workspaceId } } : undefined)
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+export const GATEWAY_URL = 'https://ai-gateway.vercel.sh'
+
+/** On Vercel the token comes with each request; locally `vercel env pull` puts it in the env. */
+export function liveEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return Boolean(env.VERCEL || env.VERCEL_OIDC_TOKEN?.trim())
+}
+
+export function gatewayModel(model: string): string {
+  return model.includes('/') ? model : `anthropic/${model}`
+}
+
+async function anthropicClient(): Promise<Anthropic> {
+  return new Anthropic({ baseURL: GATEWAY_URL, apiKey: null, authToken: await getVercelOidcToken() })
 }
 
 async function liveInvestigate(
@@ -164,8 +176,8 @@ async function liveInvestigate(
   evidence: ToolCall[],
 ): Promise<{ output: unknown; model: string }> {
   const evidenceText = evidence.map((c) => `- ${c.tool}(${c.args}) → ${c.result}`).join('\n')
-  const response = await anthropicClient().messages.create({
-    model: AGENT_MODEL,
+  const response = await (await anthropicClient()).messages.create({
+    model: gatewayModel(AGENT_MODEL),
     max_tokens: 2000,
     system: params.system.join('\n\n'),
     tools: [{ name: 'submit', description: 'Submit the investigation result.', input_schema: params.schema as Anthropic.Tool.InputSchema }],
