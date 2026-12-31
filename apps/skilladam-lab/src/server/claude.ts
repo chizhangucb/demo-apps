@@ -1,18 +1,22 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { getVercelOidcToken } from "@vercel/oidc";
 import type { EditOp, Lines, Task } from "@/lib/types";
 
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+export const GATEWAY_URL = "https://ai-gateway.vercel.sh";
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 
 export interface Env {
   [key: string]: string | undefined;
-  ANTHROPIC_API_KEY?: string;
-  ANTHROPIC_WORKSPACE_ID?: string;
+  VERCEL?: string;
+  VERCEL_OIDC_TOKEN?: string;
   ANTHROPIC_MODEL?: string;
 }
 
 export function liveEnabled(env: Env = process.env): boolean {
-  return Boolean(env.ANTHROPIC_API_KEY?.trim());
+  // On Vercel the token comes with each request; locally `vercel env pull` puts it in the env.
+  return Boolean(env.VERCEL || env.VERCEL_OIDC_TOKEN?.trim());
 }
 
 export function modelFor(env: Env = process.env): string {
@@ -32,26 +36,20 @@ export class LiveError extends Error {
 export type Ask = (system: string, user: string, maxTokens: number) => Promise<string>;
 
 export function makeAsk(env: Env = process.env, counter: { calls: number } = { calls: 0 }): Ask {
-  const workspaceId = env.ANTHROPIC_WORKSPACE_ID?.trim();
-  const client = new Anthropic({
-    apiKey: env.ANTHROPIC_API_KEY,
-    timeout: 40_000,
-    maxRetries: 1,
-    ...(workspaceId ? { defaultHeaders: { "anthropic-workspace-id": workspaceId } } : {}),
-  });
   const model = modelFor(env);
+  const gatewayModel = model.includes("/") ? model : `anthropic/${model}`;
   return async (system, user, maxTokens) => {
     counter.calls++;
     try {
-      const res = await client.messages.create({ model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] });
+      const client = new Anthropic({ baseURL: GATEWAY_URL, apiKey: await getVercelOidcToken(), authToken: null, timeout: 40_000, maxRetries: 1 });
+      const res = await client.messages.create({ model: gatewayModel, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] });
       return res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n");
     } catch (err) {
       if (err instanceof Anthropic.APIConnectionTimeoutError) throw new LiveError("Claude did not answer in time.", 504);
-      if (err instanceof Anthropic.AuthenticationError) throw new LiveError("The server's Anthropic key was rejected.", 502);
+      if (err instanceof Anthropic.AuthenticationError) throw new LiveError("AI Gateway rejected the server's sign-in token.", 502);
       if (err instanceof Anthropic.RateLimitError) throw new LiveError("Claude is rate limited right now. Try again later.", 429);
       if (err instanceof Anthropic.APIError) {
-        const hint = /workspace/i.test(err.message) ? " Set ANTHROPIC_WORKSPACE_ID or use a workspace-scoped key." : "";
-        throw new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}${hint}`.trim(), 502);
+        throw new LiveError(`Claude API error ${err.status ?? ""}: ${err.message}`.trim(), 502);
       }
       throw new LiveError(err instanceof Error ? err.message : String(err), 502);
     }
