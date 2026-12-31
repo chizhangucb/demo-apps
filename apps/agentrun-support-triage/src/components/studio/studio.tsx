@@ -123,24 +123,13 @@ export function Studio({ seeds }: { seeds: SeedTicket[] }) {
       {status && !status.live && (
         <Alert>
           <AlertTriangle />
-          <AlertTitle>Scripted mode — no live keys on the server</AlertTitle>
+          <AlertTitle>Scripted mode — no AI Gateway sign-in on the server</AlertTitle>
           <AlertDescription>
-            Runs use canned tool hits, Jev judgments and agent notes (zero network). Set <code>OPENROUTER_API_KEY</code> or{' '}
-            <code>TYPESAFE_API_KEY</code> for live Jev and an AI Gateway sign-in (<code>VERCEL_OIDC_TOKEN</code>) for a live investigate agent.
+            Runs use canned tool hits, Jev judgments and agent notes (zero network). An AI Gateway sign-in (<code>VERCEL_OIDC_TOKEN</code>)
+            turns on live Jev and a live investigate agent.
           </AlertDescription>
         </Alert>
       )}
-      {status?.live && (!status.jev || !status.anthropic) && (
-        <Alert>
-          <AlertTriangle />
-          <AlertTitle>Partially live</AlertTitle>
-          <AlertDescription>
-            {status.jev ? `Jev via ${status.jev} is live` : 'Jev judge stays scripted (no OPENROUTER_API_KEY / TYPESAFE_API_KEY)'};{' '}
-            {status.anthropic ? `investigate agent uses ${status.agentModel}` : 'investigate agent stays scripted (no AI Gateway sign-in)'}.
-          </AlertDescription>
-        </Alert>
-      )}
-
       <div className="grid gap-5 lg:grid-cols-[340px_1fr]">
         <Card>
           <CardHeader>

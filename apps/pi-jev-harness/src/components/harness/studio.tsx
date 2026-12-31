@@ -112,17 +112,17 @@ export function Studio() {
       {status && !liveReady && (
         <Alert>
           <AlertTriangle />
-          <AlertTitle>Scripted mode: no Jev key on the server</AlertTitle>
+          <AlertTitle>Scripted mode: no AI Gateway sign-in on the server</AlertTitle>
           <AlertDescription>
-            Runs use canned Jev probabilities and verdicts (zero network). Set <code>OPENROUTER_API_KEY</code> or <code>TYPESAFE_API_KEY</code>{' '}
-            server-side to unlock Live mode, which asks real Jev the same three questions.
+            Runs use canned Jev probabilities and verdicts (zero network). An AI Gateway sign-in (<code>VERCEL_OIDC_TOKEN</code>){' '}
+            server-side unlocks Live mode, which asks real Jev the same three questions.
           </AlertDescription>
         </Alert>
       )}
       {liveReady && (
         <Alert>
           <Zap />
-          <AlertTitle>Live Jev available via {status?.provider}</AlertTitle>
+          <AlertTitle>Live Jev available via AI Gateway</AlertTitle>
           <AlertDescription>Switch to Live to send the three gate questions to real Jev. The agent plan and tools stay simulated.</AlertDescription>
         </Alert>
       )}

@@ -12,7 +12,7 @@ function readBody(req: Connect.IncomingMessage): Promise<string> {
   })
 }
 
-/** Serves /api/* from the dev server so the TypeSafe API key never reaches the browser. */
+/** Serves /api/* from the dev server so the gateway token never reaches the browser. */
 function triageApi(): Plugin {
   return {
     name: 'triage-api',
@@ -51,10 +51,10 @@ function triageApi(): Plugin {
 export default defineConfig(({ mode }) => {
   // `bun run dev` spawns Vite as a child process without injecting `.env`
   // (Bun only auto-loads it for its own runtime), so load the server-only
-  // keys here. Empty prefix on purpose: these must NOT be VITE_-prefixed,
+  // token here. Empty prefix on purpose: these must NOT be VITE_-prefixed,
   // which also keeps them out of the client bundle. Shell exports win.
   const fileEnv = loadEnv(mode, new URL('.', import.meta.url).pathname, '')
-  for (const key of ['OPENROUTER_API_KEY', 'TYPESAFE_API_KEY']) {
+  for (const key of ['VERCEL_OIDC_TOKEN']) {
     // Guard: process.env[key] = undefined would coerce to the string "undefined".
     if (!process.env[key] && fileEnv[key]) process.env[key] = fileEnv[key]
   }

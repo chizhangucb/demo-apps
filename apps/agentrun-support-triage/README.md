@@ -39,17 +39,14 @@ No keys needed. `bunfig.toml` pins `minimumReleaseAge = 259200` (3 days) for ins
 
 ## Live mode (optional)
 
-Copy `.env.example` to `.env.local`. All keys stay server-side in the `/api` routes.
+No API keys. The token stays server-side in the `/api` routes.
 
 | Variable | Enables |
 | --- | --- |
-| `OPENROUTER_API_KEY` | Live Jev judge via OpenRouter (takes precedence) |
-| `TYPESAFE_API_KEY` | Live Jev judge via TypeSafe directly |
-| `VERCEL_OIDC_TOKEN` | Live investigate agent via Vercel AI Gateway (Claude, default `claude-sonnet-5`). Local only: `vercel link` then `vercel env pull`. On Vercel it comes with each request. |
+| `VERCEL_OIDC_TOKEN` | Live Jev judge (`typesafe-ai/jev`) and live investigate agent (Claude, default `claude-sonnet-5`) via Vercel AI Gateway. Local only: `vercel link` then `vercel env pull`. On Vercel it comes with each request. |
 | `ANTHROPIC_MODEL` | Optional agent model override |
 
-Without keys the page shows a **Scripted mode** banner and the Live toggle is disabled; with only one provider it
-shows **Partially live** and the other node stays scripted. Each trace step is badged with its source.
+Without a sign-in the page shows a **Scripted mode** banner and the Live toggle is disabled. Each trace step is badged with its source.
 
 ## Deploy
 

@@ -1,6 +1,7 @@
 // Server-side mode resolution. Never returns a key, only which path is active.
+// The gateway path has no key: provider.ts signs in with the Vercel OIDC token.
 
-export type ModeId = "deepseek" | "openrouter" | "sample";
+export type ModeId = "deepseek" | "gateway" | "sample";
 
 export type ModeInfo = {
   mode: ModeId;
@@ -12,9 +13,9 @@ export type ModeInfo = {
 export type ProviderConfig = ModeInfo & { url: string; key: string };
 
 export const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
-export const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+export const GATEWAY_URL = "https://ai-gateway.vercel.sh/v1/chat/completions";
 export const DEEPSEEK_DEFAULT_MODEL = "deepseek-flash";
-export const OPENROUTER_DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash";
+export const GATEWAY_DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash";
 
 type Env = Record<string, string | undefined>;
 
@@ -35,15 +36,14 @@ export function resolveProvider(env: Env): ProviderConfig | null {
       key: ds,
     };
   }
-  const or = clean(env.OPENROUTER_API_KEY);
-  if (or) {
+  if (env.VERCEL || clean(env.VERCEL_OIDC_TOKEN)) {
     return {
-      mode: "openrouter",
-      label: "LIVE (OpenRouter)",
-      provider: "OpenRouter",
-      model: clean(env.OPENROUTER_MODEL) ?? OPENROUTER_DEFAULT_MODEL,
-      url: OPENROUTER_URL,
-      key: or,
+      mode: "gateway",
+      label: "LIVE (AI Gateway)",
+      provider: "Vercel AI Gateway",
+      model: clean(env.GATEWAY_MODEL) ?? GATEWAY_DEFAULT_MODEL,
+      url: GATEWAY_URL,
+      key: "",
     };
   }
   return null;

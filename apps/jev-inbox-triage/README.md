@@ -17,32 +17,17 @@ Open http://localhost:5173, click **Load samples**, then **Triage 5 messages**.
 
 ## Environment
 
-Copy `.env.example` to `.env` — the dev server loads it automatically on
-startup (via Vite's `loadEnv` in `vite.config.ts`; no `VITE_` prefix, so keys
-stay server-only). Alternatively export the variables in your shell, which
-takes precedence over `.env`. You need at most one key:
+No API key. Live Jev (`typesafe-ai/jev`) goes through
+[Vercel AI Gateway](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe)
+with the Vercel OIDC token, using the official `@typesafe-ai/sdk`. On Vercel the
+token comes with each request. Locally, run `vercel link` then
+`vercel env pull`; the dev server loads `VERCEL_OIDC_TOKEN` through Vite's
+`loadEnv` (no `VITE_` prefix, so it stays server-only).
 
-| Variable             | Notes                                                                 |
-| -------------------- | --------------------------------------------------------------------- |
-| `OPENROUTER_API_KEY` | Live Jev via OpenRouter — no TypeSafe waitlist needed. Preferred.     |
-| `TYPESAFE_API_KEY`   | Live Jev via the TypeSafe API directly (key is currently waitlisted). |
-
-Precedence: `OPENROUTER_API_KEY` → `TYPESAFE_API_KEY` → sample heuristics.
-
-- **OpenRouter (recommended):** grab a key at
-  [openrouter.ai/keys](https://openrouter.ai/keys). OpenRouter proxies
-  TypeSafe System One at the same API shape, so the app keeps using the
-  official `@typesafe-ai/sdk` and just points it at
-  `https://openrouter.ai/api` with your OpenRouter key. Bare model ids like
-  `jev-latest` are mapped by OpenRouter. See the
-  [OpenRouter TypeSafe SDK guide](https://openrouter.ai/docs/guides/community/typesafe-sdk).
-- **Neither key:** the app stays usable — a banner explains no key is set and
-  results come from clearly-labeled local sample heuristics instead of Jev.
-
-The header badge shows which mode is active: `live · OpenRouter`,
-`live · TypeSafe`, or `sample mode`. Keys never reach the browser — the SDK
-runs inside a Vite dev-server middleware (`server/triage.ts` wired in
-`vite.config.ts`) behind `POST /api/triage`.
+Without a token the app stays usable: a banner says so and results come from
+clearly-labeled local sample heuristics. The header badge shows
+`live · AI Gateway` or `sample mode`. The token never reaches the browser; the
+SDK runs behind `POST /api/triage` (`server/triage.ts`).
 
 ## Deploy to Vercel
 
@@ -74,17 +59,10 @@ relative `/api/*` URLs, so everything stays same-origin — no CORS setup.
 2. Set **Root Directory** to `apps/jev-inbox-triage` (Project → Settings →
    Build & Development if you missed it during import). This is a monorepo:
    one Vercel project per demo app is fine for now.
-3. In **Project → Settings → Environment Variables**, add
-   `OPENROUTER_API_KEY` (preferred) and/or `TYPESAFE_API_KEY` for both
-   **Production** and **Preview**. Key precedence is the same as local:
-   `OPENROUTER_API_KEY` → `TYPESAFE_API_KEY` → sample heuristics.
-4. Deploy (or redeploy after adding/changing env vars — env changes only
-   apply to new deployments).
+3. No environment variables: OIDC is on by default for Vercel projects.
+4. Deploy.
 
-Without any key the deployed app still works in clearly-labeled sample mode;
-with a key the header badge flips to `live · OpenRouter` / `live · TypeSafe`.
-Keys stay server-side in the functions and never reach the browser. Any
-client-side route falls back to `index.html`, while `/api/*` keeps hitting
+Any client-side route falls back to `index.html`, while `/api/*` keeps hitting
 the functions.
 
 Local `bun run dev` is unchanged — the Vite middleware still serves `/api/*`

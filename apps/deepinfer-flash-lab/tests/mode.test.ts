@@ -8,8 +8,8 @@ describe("mode resolution", () => {
     expect(resolveProvider({})).toBeNull();
   });
 
-  test("DeepSeek wins over OpenRouter, with model override", () => {
-    const m = resolveMode({ DEEPSEEK_API_KEY: "sk-a", OPENROUTER_API_KEY: "sk-b" });
+  test("DeepSeek wins over AI Gateway, with model override", () => {
+    const m = resolveMode({ DEEPSEEK_API_KEY: "sk-a", VERCEL: "1" });
     expect(m).toEqual({ mode: "deepseek", label: "LIVE (DeepSeek)", provider: "DeepSeek API", model: "deepseek-flash" });
     expect(resolveMode({ DEEPSEEK_API_KEY: "sk-a", DEEPSEEK_MODEL: "deepseek-x" }).model).toBe("deepseek-x");
     expect(resolveProvider({ DEEPSEEK_API_KEY: "sk-a" })?.url).toBe("https://api.deepseek.com/chat/completions");
