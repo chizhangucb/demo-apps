@@ -190,7 +190,7 @@ export default function App() {
         <div className="flex items-center gap-2">
           {status && (
             <Badge variant={status.mode === 'claude' ? 'default' : 'secondary'}>
-              {status.mode === 'claude' ? `Claude · ${status.model}` : 'Mock mode · no API key'}
+              {status.mode === 'claude' ? `Claude · ${status.model}` : 'Mock mode · no AI Gateway sign-in'}
             </Badge>
           )}
           <Badge variant="outline" className="lg:hidden">

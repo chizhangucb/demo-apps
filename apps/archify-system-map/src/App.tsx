@@ -118,7 +118,7 @@ export default function App() {
     if (seed) {
       setActiveSeed(seed.slug)
       loadIr(seed.ir, `Canned match · ${seed.name}`)
-      setNotice(`Matched the “${seed.name}” sample IR by keywords. ${status?.mode === 'claude' ? 'Use Generate for a bespoke map.' : 'Add an API key to generate a bespoke map.'}`)
+      setNotice(`Matched the “${seed.name}” sample IR by keywords. ${status?.mode === 'claude' ? 'Use Generate for a bespoke map.' : 'Needs an AI Gateway sign-in to generate a bespoke map.'}`)
       return
     }
     setNotice('No arrows or known keywords found. Write one edge per line (A -> B: label), or pick a seed.')
@@ -199,7 +199,7 @@ export default function App() {
             <AlertTriangle />
             <AlertTitle>Sample mode — no AI Gateway sign-in on the server</AlertTitle>
             <AlertDescription>
-              Seeds, keyword matches and arrow sketches render fully offline. Set the key in <code>.env</code> to enable Generate / Refine.
+              Seeds, keyword matches and arrow sketches render fully offline. Add <code>VERCEL_OIDC_TOKEN</code> (vercel env pull) to enable Generate / Refine.
             </AlertDescription>
           </Alert>
         </div>
