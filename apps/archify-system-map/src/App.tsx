@@ -197,7 +197,7 @@ export default function App() {
         <div className="px-4 pt-3 sm:px-6">
           <Alert>
             <AlertTriangle />
-            <AlertTitle>Sample mode — no ANTHROPIC_API_KEY on the server</AlertTitle>
+            <AlertTitle>Sample mode — no AI Gateway sign-in on the server</AlertTitle>
             <AlertDescription>
               Seeds, keyword matches and arrow sketches render fully offline. Set the key in <code>.env</code> to enable Generate / Refine.
             </AlertDescription>
@@ -248,7 +248,7 @@ export default function App() {
                 <Button onClick={renderFromPaste}>
                   <Wand2 /> Render map
                 </Button>
-                <Button variant="outline" disabled={!live || busy} onClick={() => generate(false)} title={live ? '' : 'Needs ANTHROPIC_API_KEY'}>
+                <Button variant="outline" disabled={!live || busy} onClick={() => generate(false)} title={live ? '' : 'Needs an AI Gateway sign-in'}>
                   {busy ? <Loader2 className="animate-spin" /> : <Sparkles />} Generate
                 </Button>
                 <Button variant="ghost" disabled={!live || busy} onClick={() => generate(true)}>

@@ -45,8 +45,7 @@ Copy `.env.example` to `.env.local`. All keys stay server-side in the `/api` rou
 | --- | --- |
 | `OPENROUTER_API_KEY` | Live Jev judge via OpenRouter (takes precedence) |
 | `TYPESAFE_API_KEY` | Live Jev judge via TypeSafe directly |
-| `ANTHROPIC_API_KEY` | Live investigate agent (Claude, default `claude-sonnet-5`) |
-| `ANTHROPIC_WORKSPACE_ID` | Only for multi-workspace Anthropic keys |
+| `VERCEL_OIDC_TOKEN` | Live investigate agent via Vercel AI Gateway (Claude, default `claude-sonnet-5`). Local only: `vercel link` then `vercel env pull`. On Vercel it comes with each request. |
 | `ANTHROPIC_MODEL` | Optional agent model override |
 
 Without keys the page shows a **Scripted mode** banner and the Live toggle is disabled; with only one provider it

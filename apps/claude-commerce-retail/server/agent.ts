@@ -1,7 +1,8 @@
 // Shopping agent: a manual Claude tool-use loop over the mock tools in
-// ./tools.ts. Without ANTHROPIC_API_KEY it falls back to a canned,
+// ./tools.ts. Without an AI Gateway sign-in it falls back to a canned,
 // keyword-routed flow that calls the very same tools, so the UI still demos.
 import Anthropic from '@anthropic-ai/sdk'
+import { getVercelOidcToken } from '@vercel/oidc'
 import type {
   CartLine,
   CartSuggestion,
@@ -29,7 +30,7 @@ Help one shopper find products, answer policy questions, and build a cart.
 - Keep replies short and friendly (2–4 sentences). Product cards and cart buttons are shown by the UI, so don't repeat every detail.`
 
 export function getStatus(): StatusResponse {
-  return process.env.ANTHROPIC_API_KEY
+  return liveEnabled()
     ? { mode: 'claude', model: MODEL, effort: EFFORT }
     : { mode: 'mock', model: null, effort: null }
 }
@@ -46,32 +47,31 @@ function dedupe<T>(items: T[], key: (t: T) => string): T[] {
 }
 
 export async function chat(req: ChatRequest): Promise<ChatResponse> {
-  return process.env.ANTHROPIC_API_KEY ? chatWithClaude(req) : chatMock(req)
+  return liveEnabled() ? chatWithClaude(req) : chatMock(req)
 }
 
-function createClient(): Anthropic {
-  // Multi-workspace / identity-linked keys require anthropic-workspace-id on every
-  // request. Workspace-scoped keys can omit it. See Anthropic auth docs.
-  const workspaceId = process.env.ANTHROPIC_WORKSPACE_ID?.trim()
-  return new Anthropic(
-    workspaceId ? { defaultHeaders: { 'anthropic-workspace-id': workspaceId } } : undefined,
-  )
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+export const GATEWAY_URL = 'https://ai-gateway.vercel.sh'
+
+/** On Vercel the token comes with each request; locally `vercel env pull` puts it in the env. */
+export function liveEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return Boolean(env.VERCEL || env.VERCEL_OIDC_TOKEN?.trim())
+}
+
+export function gatewayModel(model: string): string {
+  return model.includes('/') ? model : `anthropic/${model}`
+}
+
+async function createClient(): Promise<Anthropic> {
+  return new Anthropic({ baseURL: GATEWAY_URL, apiKey: null, authToken: await getVercelOidcToken() })
 }
 
 function rethrowClaudeError(err: unknown): never {
-  const msg = err instanceof Error ? err.message : String(err)
-  if (/workspace-id|not scoped to a workspace|identity-linked API key/i.test(msg)) {
-    throw new Error(
-      'Anthropic rejected the request: this API key is not scoped to a workspace. ' +
-        'Set ANTHROPIC_WORKSPACE_ID (Claude Console → Settings → Workspaces) on the server, ' +
-        'or create a workspace-scoped API key at console.anthropic.com/settings/keys.',
-    )
-  }
-  throw err instanceof Error ? err : new Error(msg)
+  throw err instanceof Error ? err : new Error(String(err))
 }
 
 async function chatWithClaude({ messages, cart }: ChatRequest): Promise<ChatResponse> {
-  const client = createClient()
+  const client = await createClient()
   const history: Anthropic.Beta.BetaMessageParam[] = messages.map((m) => ({ role: m.role, content: m.content }))
   // Cart state rides along on the latest user turn so the system prompt stays cacheable.
   const last = history[history.length - 1]
@@ -86,7 +86,7 @@ async function chatWithClaude({ messages, cart }: ChatRequest): Promise<ChatResp
   try {
     for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
       const response = await client.beta.messages.create({
-        model: MODEL,
+        model: gatewayModel(MODEL),
         max_tokens: 16000,
         system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
         tools: toolDefs,
@@ -222,7 +222,7 @@ function chatMock({ messages }: ChatRequest): ChatResponse {
 
   const lead = price ? `Here are picks under $${price[1]}` : size ? `In stock in size ${size}` : 'Here is what I found'
   return reply(
-    `${lead}: ${picks.map((p) => `${p.name} ($${p.price})`).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Tap "Add" to put one in your cart. (Mock mode: set ANTHROPIC_API_KEY for the live Claude agent.)`,
+    `${lead}: ${picks.map((p) => `${p.name} ($${p.price})`).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Tap "Add" to put one in your cart. (Mock mode: the live Claude agent needs an AI Gateway sign-in.)`,
     products,
     suggestions,
   )

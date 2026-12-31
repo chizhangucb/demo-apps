@@ -13,7 +13,7 @@ function readBody(req: Connect.IncomingMessage): Promise<string> {
   })
 }
 
-/** Serves /api/* from the dev server so ANTHROPIC_API_KEY never reaches the browser. */
+/** Serves /api/* from the dev server so the gateway token never reaches the browser. */
 function shopApi(): Plugin {
   return {
     name: 'shop-api',
@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => {
   // keys here. Empty prefix on purpose: these must NOT be VITE_-prefixed,
   // which also keeps them out of the client bundle. Shell exports win.
   const fileEnv = loadEnv(mode, new URL('.', import.meta.url).pathname, '')
-  for (const key of ['ANTHROPIC_API_KEY', 'ANTHROPIC_WORKSPACE_ID', 'ANTHROPIC_MODEL', 'ANTHROPIC_EFFORT']) {
+  for (const key of ['VERCEL_OIDC_TOKEN', 'ANTHROPIC_MODEL', 'ANTHROPIC_EFFORT']) {
     if (!process.env[key] && fileEnv[key]) process.env[key] = fileEnv[key]
   }
 

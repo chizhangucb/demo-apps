@@ -46,7 +46,7 @@ export default defineConfig(({ mode }) => {
   // `bun run dev` spawns Vite without injecting `.env`, so load the server-only
   // keys here. Empty prefix on purpose: these must NOT be VITE_-prefixed.
   const fileEnv = loadEnv(mode, new URL('.', import.meta.url).pathname, '')
-  for (const key of ['ANTHROPIC_API_KEY', 'ANTHROPIC_WORKSPACE_ID', 'ANTHROPIC_MODEL']) {
+  for (const key of ['VERCEL_OIDC_TOKEN', 'ANTHROPIC_MODEL']) {
     if (!process.env[key] && fileEnv[key]) process.env[key] = fileEnv[key]
   }
 

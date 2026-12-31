@@ -1,14 +1,15 @@
 // Optional "generate / refine" path: asks Claude to emit Archify architecture IR
 // through a forced tool call, then validates it with the same checks the studio
-// uses. Without ANTHROPIC_API_KEY the studio stays on local sample IR.
+// uses. Without an AI Gateway sign-in the studio stays on local sample IR.
 import Anthropic from '@anthropic-ai/sdk'
+import { getVercelOidcToken } from '@vercel/oidc'
 import { COMPONENT_TYPES, VARIANTS, CARD_DOTS, SIDES, validateArchitecture } from '../shared/archify.js'
 import type { GenerateRequest, GenerateResponse, StatusResponse } from '../shared/api.js'
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5'
 
 export function getStatus(): StatusResponse {
-  return process.env.ANTHROPIC_API_KEY ? { mode: 'claude', model: MODEL } : { mode: 'samples', model: null }
+  return liveEnabled() ? { mode: 'claude', model: MODEL } : { mode: 'samples', model: null }
 }
 
 const SYSTEM = `You author Archify architecture diagrams as typed JSON IR (schema_version 1, diagram_type "architecture").
@@ -95,15 +96,25 @@ const TOOL: Anthropic.Tool = {
   },
 }
 
-function createClient(): Anthropic {
-  // Multi-workspace keys need the anthropic-workspace-id header on every request.
-  const workspaceId = process.env.ANTHROPIC_WORKSPACE_ID?.trim()
-  return new Anthropic(workspaceId ? { defaultHeaders: { 'anthropic-workspace-id': workspaceId } } : undefined)
+/** Claude is reached through Vercel AI Gateway, signed in with the deployment's OIDC token. No API key. */
+export const GATEWAY_URL = 'https://ai-gateway.vercel.sh'
+
+/** On Vercel the token comes with each request; locally `vercel env pull` puts it in the env. */
+export function liveEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return Boolean(env.VERCEL || env.VERCEL_OIDC_TOKEN?.trim())
+}
+
+export function gatewayModel(model: string): string {
+  return model.includes('/') ? model : `anthropic/${model}`
+}
+
+async function createClient(): Promise<Anthropic> {
+  return new Anthropic({ baseURL: GATEWAY_URL, apiKey: null, authToken: await getVercelOidcToken() })
 }
 
 export async function generateArchitecture({ description, current }: GenerateRequest): Promise<GenerateResponse> {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return { ok: false, error: 'ANTHROPIC_API_KEY is not set on the server; staying on sample IR.' }
+  if (!liveEnabled()) {
+    return { ok: false, error: 'No AI Gateway sign-in on the server; staying on sample IR.' }
   }
   const text = description.trim().slice(0, 4000)
   if (!text) return { ok: false, error: 'Describe the system first.' }
@@ -111,8 +122,8 @@ export async function generateArchitecture({ description, current }: GenerateReq
     ? `Refine this Archify IR according to the request. Keep ids stable where the component is unchanged.\n\nRequest:\n${text}\n\nCurrent IR:\n${JSON.stringify(current)}`
     : `Draw the architecture of this system:\n\n${text}`
 
-  const response = await createClient().messages.create({
-    model: MODEL,
+  const response = await (await createClient()).messages.create({
+    model: gatewayModel(MODEL),
     max_tokens: 8000,
     system: SYSTEM,
     tools: [TOOL],
