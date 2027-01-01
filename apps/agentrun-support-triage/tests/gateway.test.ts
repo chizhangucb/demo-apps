@@ -30,3 +30,16 @@ test('live Jev and Claude calls go through AI Gateway with the OIDC token and no
     { url: 'https://ai-gateway.vercel.sh/v1/messages', auth: `Bearer ${token}`, model: 'anthropic/claude-sonnet-5' },
   ])
 })
+
+test('a malformed investigate submission is repaired instead of failing the run', async () => {
+  const { repairInvestigation } = await import('../src/server/runner')
+  const fb = { summary: 'fb', findings: ['fb'], needs_human: false, reply: 'fb reply' }
+  // findings swallowed needs_human and reply
+  expect(repairInvestigation({ summary: 's', findings: '["a","b"], "needs_human": true, "reply": "hi"' }, fb)).toEqual({
+    summary: 's', findings: ['a', 'b'], needs_human: true, reply: 'hi',
+  })
+  expect(repairInvestigation({ summary: 's', findings: '{"findings":["a"],"needs_human":true,"reply":"hi"}' }, fb)).toMatchObject({ findings: ['a'], needs_human: true, reply: 'hi' })
+  // unparseable: keep the text, fill the rest from the fallback
+  expect(repairInvestigation({ summary: 's', findings: 'just prose' }, fb)).toEqual({ summary: 's', findings: ['just prose'], needs_human: false, reply: 'fb reply' })
+  expect(repairInvestigation(null, fb)).toEqual(fb)
+})

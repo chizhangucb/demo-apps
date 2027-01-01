@@ -167,6 +167,7 @@ async function anthropicClient(): Promise<Anthropic> {
 async function liveInvestigate(
   params: Parameters<NonNullable<WorkflowDeps['runNode']>>[0],
   evidence: ToolCall[],
+  fallback: Investigation,
 ): Promise<{ output: unknown; model: string }> {
   const evidenceText = evidence.map((c) => `- ${c.tool}(${c.args}) → ${c.result}`).join('\n')
   const response = await (await anthropicClient()).messages.create({
@@ -184,7 +185,41 @@ async function liveInvestigate(
   })
   const use = response.content.find((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use')
   if (!use) throw new Error('The investigate agent did not submit a result.')
-  return { output: use.input, model: response.model }
+  return { output: repairInvestigation(use.input, fallback), model: response.model }
+}
+
+type Investigation = NonNullable<TicketFixture['script']['investigation']>
+
+/**
+ * Claude sometimes folds `needs_human` and `reply` into the `findings` string.
+ * Recover what it said; fill anything still missing or mistyped from the scripted fallback.
+ */
+export function repairInvestigation(input: unknown, fallback: Pick<Investigation, 'summary' | 'findings' | 'needs_human' | 'reply'>) {
+  const raw: Record<string, unknown> = input && typeof input === 'object' ? { ...(input as Record<string, unknown>) } : {}
+  if (typeof raw.findings === 'string') {
+    const s = raw.findings.trim()
+    for (const candidate of [s, `{"findings":${s}}`, `{${s}}`]) {
+      try {
+        const parsed: unknown = JSON.parse(candidate)
+        if (Array.isArray(parsed)) raw.findings = parsed
+        else if (parsed && typeof parsed === 'object') Object.assign(raw, { ...(parsed as object), ...pickMissing(raw, parsed as object) })
+        break
+      } catch {}
+    }
+    if (typeof raw.findings === 'string') raw.findings = [raw.findings]
+  }
+  const findings = Array.isArray(raw.findings) ? raw.findings.filter((f): f is string => typeof f === 'string') : []
+  return {
+    summary: typeof raw.summary === 'string' && raw.summary ? raw.summary : fallback.summary,
+    findings: findings.length ? findings : fallback.findings,
+    needs_human: typeof raw.needs_human === 'boolean' ? raw.needs_human : fallback.needs_human,
+    reply: typeof raw.reply === 'string' && raw.reply ? raw.reply : fallback.reply,
+  }
+}
+
+/** Keys the outer object already has win over the ones parsed out of `findings`. */
+function pickMissing(outer: Record<string, unknown>, parsed: object): Record<string, unknown> {
+  return Object.fromEntries(Object.keys(parsed).filter((k) => k !== 'findings' && k in outer).map((k) => [k, outer[k]]))
 }
 
 // --- run ----------------------------------------------------------------------
@@ -233,7 +268,7 @@ export async function runTriage({ ticketId, ticket, live }: { ticketId?: string;
       let model: string | null = null
       let output: unknown = scripted
       if (claude) {
-        const res = await liveInvestigate(params, scripted.tool_calls)
+        const res = await liveInvestigate(params, scripted.tool_calls, scripted)
         source = 'claude'
         model = res.model
         output = res.output
